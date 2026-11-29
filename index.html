@@ -263,24 +263,57 @@ img { display: block; max-width: 100%; }
 .hero-stat span { color: rgba(241, 238, 229, 0.66); display: block; font-size: 14px; margin-top: 8px; }
 
 @media (min-width: 1121px) {
-  #site-nav .e5-nav-inner { height: 70px; }
+  .home-page .e5-nav-inner { height: 70px; }
 }
 
-@media (min-width: 1280px) {
-  #site-nav .e5-nav-inner {
-    gap: 18px;
-    height: 92px;
-    max-width: 1320px;
+@media (min-width: 1360px) {
+  .home-page .e5-nav-inner {
+    gap: clamp(24px, 2vw, 36px);
+    height: 104px;
+    justify-content: flex-start;
+    max-width: 1440px;
+    padding: 0 clamp(24px, 3vw, 48px);
   }
-  #site-nav .e5-nav-center { gap: 10px; }
-  #site-nav .e5-nav-actions { gap: 12px; }
+  .home-page .e5-nav-center {
+    flex: 0 1 auto;
+    gap: clamp(10px, 1vw, 16px);
+    justify-content: flex-end;
+    margin-left: auto;
+    margin-right: clamp(16px, 1.5vw, 28px);
+  }
+  .home-page .e5-nav-actions { gap: 16px; }
+}
+
+@media (min-width: 1280px) and (max-width: 1359px) {
+  .home-page .e5-nav-inner {
+    gap: 16px;
+    justify-content: flex-start;
+    padding: 0 24px;
+  }
+  .home-page .e5-nav-center {
+    flex: 0 1 auto;
+    gap: 4px;
+    justify-content: flex-end;
+    margin-left: auto;
+    margin-right: 12px;
+  }
+  .home-page .e5-nav-link,
+  .home-page .e5-dropdown-toggle {
+    font-size: 11px;
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+  .home-page .e5-nav-actions { gap: 10px; }
+  .home-page .e5-utility-link,
+  .home-page .e5-primary-cta { font-size: 10px; }
+  .home-page .e5-primary-cta { padding-left: 12px; padding-right: 12px; }
 }
 
 @media (min-width: 1121px) and (max-width: 1279px) {
-  #site-nav .e5-nav-center,
-  #site-nav .e5-nav-actions { display: none; }
-  #site-nav .e5-hamburger { display: inline-flex; }
-  #site-nav .e5-logo img { height: 50px; }
+  .home-page .e5-nav-center,
+  .home-page .e5-nav-actions { display: none; }
+  .home-page .e5-hamburger { display: inline-flex; }
+  .home-page .e5-logo img { height: 50px; }
 }
 
 .section-head-row {
@@ -757,7 +790,7 @@ img { display: block; max-width: 100%; }
 }
 </style>
 </head>
-<body>
+<body class="home-page">
 
 <!-- SHARED NAV -->
 <div id="site-nav"></div>
