@@ -67,6 +67,12 @@
   --sage: #8A9987;
   --earth: #B78B60;
   --clay: #C4622D;
+  --rust: #CC3A0A;
+  --ochre: #C4922A;
+  --deep-teal: #155B5B;
+  --lavender: #D8C9EE;
+  --heather-red: #703B48;
+  --warm-white: #F6EEE8;
   --fire: #B8422E;
   --water: #5C8896;
   --air: #B9C2BE;
@@ -139,8 +145,9 @@ img { display: block; max-width: 100%; }
   transition: background 160ms ease, border-color 160ms ease, color 160ms ease, transform 160ms ease;
 }
 .btn:hover { transform: translateY(-1px); }
-.btn-primary { background: var(--fire); border: 2px solid var(--fire); color: #fff; }
-.btn-primary:hover { background: #9f3426; border-color: #9f3426; }
+.btn:focus-visible { outline: 3px solid var(--rust); outline-offset: 3px; }
+.btn-primary { background: var(--rust); border: 2px solid var(--rust); color: #fff; }
+.btn-primary:hover { background: #A52F0A; border-color: #A52F0A; }
 .btn-light { background: var(--paper); border: 2px solid var(--paper); color: var(--ink); }
 .btn-light:hover { background: var(--white); border-color: var(--white); }
 .btn-outline { background: transparent; border: 2px solid rgba(23, 27, 26, 0.22); color: var(--ink); }
@@ -151,7 +158,7 @@ img { display: block; max-width: 100%; }
 .hero {
   background: var(--ink);
   color: var(--paper);
-  min-height: calc(100vh - 68px);
+  min-height: calc(100vh - 92px);
   position: relative;
   isolation: isolate;
 }
@@ -200,21 +207,21 @@ img { display: block; max-width: 100%; }
 .hero-inner {
   align-items: end;
   display: grid;
-  gap: clamp(32px, 6vw, 80px);
+  gap: clamp(48px, 7vw, 104px);
   grid-template-columns: minmax(0, 0.98fr) minmax(280px, 0.58fr);
-  min-height: calc(100vh - 68px);
-  padding: clamp(82px, 10vw, 142px) clamp(20px, 5vw, 72px) clamp(58px, 7vw, 92px);
+  min-height: calc(100vh - 92px);
+  padding: clamp(104px, 11vw, 156px) clamp(28px, 6vw, 88px) clamp(76px, 8vw, 112px);
 }
 .hero-content { max-width: 760px; }
 .hero-content, .hero-panel { text-shadow: 0 2px 18px rgba(0, 0, 0, 0.32); }
-.hero-logo { height: 82px; margin-bottom: clamp(28px, 4vw, 54px); width: auto; }
+.hero-logo { height: 82px; margin-bottom: clamp(32px, 4vw, 56px); width: auto; }
 .hero-kicker {
   color: var(--earth);
   font-family: 'Montserrat', sans-serif;
   font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.22em;
-  margin-bottom: 18px;
+  margin-bottom: 22px;
   text-transform: uppercase;
 }
 .hero h1 {
@@ -231,10 +238,10 @@ img { display: block; max-width: 100%; }
   color: rgba(241, 238, 229, 0.82);
   font-size: clamp(17px, 1.8vw, 22px);
   line-height: 1.65;
-  margin-top: 26px;
-  max-width: 650px;
+  margin-top: 30px;
+  max-width: 620px;
 }
-.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 40px; }
 .hero-panel {
   align-self: stretch;
   border-left: 1px solid rgba(241, 238, 229, 0.22);
@@ -255,6 +262,27 @@ img { display: block; max-width: 100%; }
 }
 .hero-stat span { color: rgba(241, 238, 229, 0.66); display: block; font-size: 14px; margin-top: 8px; }
 
+@media (min-width: 1121px) {
+  #site-nav .e5-nav-inner { height: 70px; }
+}
+
+@media (min-width: 1280px) {
+  #site-nav .e5-nav-inner {
+    gap: 18px;
+    height: 92px;
+    max-width: 1320px;
+  }
+  #site-nav .e5-nav-center { gap: 10px; }
+  #site-nav .e5-nav-actions { gap: 12px; }
+}
+
+@media (min-width: 1121px) and (max-width: 1279px) {
+  #site-nav .e5-nav-center,
+  #site-nav .e5-nav-actions { display: none; }
+  #site-nav .e5-hamburger { display: inline-flex; }
+  #site-nav .e5-logo img { height: 50px; }
+}
+
 .section-head-row {
   align-items: end;
   display: grid;
@@ -273,12 +301,30 @@ img { display: block; max-width: 100%; }
   overflow: hidden;
   padding: 0;
 }
+.class-card--mini-ninjas,
+.class-card--ninfit,
+.class-card--aerial,
+.class-card--martial-arts {
+  border: 3px solid var(--card-frame);
+  border-radius: 12px;
+}
+.class-card--mini-ninjas { --card-frame: #B49AD5; }
+.class-card--ninfit { --card-frame: #8D6818; }
+.class-card--aerial { --card-frame: #0B3F40; }
+.class-card--martial-arts { --card-frame: #4E2932; }
+.class-card--mini-ninjas .class-photo,
+.class-card--ninfit .class-photo,
+.class-card--aerial .class-photo,
+.class-card--martial-arts .class-photo {
+  border-bottom: 3px solid var(--card-frame);
+}
 .class-card.featured {
   background: #FCF8EF;
   border-color: rgba(92, 136, 150, 0.38);
   box-shadow: 0 18px 38px rgba(23, 27, 26, 0.08);
   color: var(--ink);
 }
+.class-card.featured.class-card--ninfit { border-color: var(--card-frame); }
 .class-photo {
   aspect-ratio: 4 / 3;
   background: var(--paper-2);
@@ -336,6 +382,85 @@ img { display: block; max-width: 100%; }
 .class-card.featured li { border-top-color: var(--line); }
 .class-card .btn { margin-top: auto; width: 100%; }
 .class-card.featured .btn-light { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.class-card--ninfit .class-body { background: var(--ochre); }
+.class-card--ninfit .class-body .age { color: var(--ink); }
+.class-card--ninfit .class-body p,
+.class-card--ninfit .class-body ul { color: var(--ink); }
+.class-card--ninfit li { border-top-color: rgba(23, 27, 26, 0.22); }
+.class-card--ninfit .btn-light {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+.class-card--ninfit .btn-light:hover { background: #303633; border-color: #303633; }
+.class-card--mini-ninjas .class-body { background: var(--lavender); color: var(--ink); }
+.class-card--mini-ninjas .age,
+.class-card--mini-ninjas p,
+.class-card--mini-ninjas ul { color: var(--ink); }
+.class-card--mini-ninjas li { border-top-color: rgba(23, 27, 26, 0.22); }
+.class-card--mini-ninjas .btn-outline { border-color: var(--ink); }
+.class-card--mini-ninjas .btn-outline:hover {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--warm-white);
+}
+.class-card--mini-ninjas .btn:focus-visible { outline-color: var(--heather-red); }
+.class-card--aerial .class-body { background: var(--deep-teal); color: #fff; }
+.class-card--aerial .age { color: #F1D99C; }
+.class-card--aerial p,
+.class-card--aerial ul { color: rgba(255, 255, 255, 0.9); }
+.class-card--aerial li { border-top-color: rgba(255, 255, 255, 0.28); }
+.class-card--aerial .btn-outline {
+  border-color: rgba(255, 255, 255, 0.72);
+  color: #fff;
+}
+.class-card--aerial .btn-outline:hover { background: #fff; border-color: #fff; color: var(--deep-teal); }
+.class-card--aerial .btn:focus-visible { outline-color: #F1D99C; }
+.class-card--martial-arts .class-body { background: var(--heather-red); color: var(--warm-white); }
+.class-card--martial-arts .age { color: var(--warm-white); }
+.class-card--martial-arts p,
+.class-card--martial-arts ul { color: rgba(246, 238, 232, 0.94); }
+.class-card--martial-arts li { border-top-color: rgba(246, 238, 232, 0.32); }
+.class-card--martial-arts .btn-outline {
+  border-color: rgba(246, 238, 232, 0.82);
+  color: var(--warm-white);
+}
+.class-card--martial-arts .btn-outline:hover {
+  background: var(--warm-white);
+  border-color: var(--warm-white);
+  color: var(--heather-red);
+}
+.class-card--martial-arts .btn:focus-visible { outline-color: #F1D99C; }
+
+.grand-opening-band {
+  background: var(--rust);
+  color: #fff;
+  padding: clamp(42px, 6vw, 72px) clamp(20px, 5vw, 72px);
+}
+.grand-opening-inner {
+  align-items: center;
+  display: grid;
+  gap: 28px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  margin: 0 auto;
+  max-width: 1180px;
+}
+.grand-opening-band .section-kicker { color: #FFE0A6; margin-bottom: 10px; }
+.grand-opening-band h2 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(28px, 4vw, 48px);
+  font-weight: 900;
+  line-height: 1;
+  text-transform: uppercase;
+}
+.grand-opening-band p:not(.section-kicker) {
+  color: rgba(255, 255, 255, 0.92);
+  font-size: clamp(16px, 1.45vw, 19px);
+  margin-top: 14px;
+  max-width: 740px;
+}
+.grand-opening-band .btn { flex-shrink: 0; }
+.grand-opening-band .btn:focus-visible { outline-color: #fff; }
 
 .works-section { background: var(--paper-2); }
 .works-layout {
@@ -574,11 +699,25 @@ img { display: block; max-width: 100%; }
 .cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
 
 @media (max-width: 1020px) {
-  .hero-inner,
   .section-head-row,
   .works-layout,
   .facility-grid,
   .proof-grid { grid-template-columns: 1fr; }
+  .class-grid,
+  .elements-layout,
+  .elements-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .void-card { grid-column: 1 / -1; }
+}
+
+@media (max-width: 1120px) {
+  #site-nav .e5-nav-inner { height: 70px; }
+  .hero { min-height: calc(100vh - 70px); }
+  .hero-inner {
+    gap: 48px;
+    grid-template-columns: 1fr;
+    min-height: calc(100vh - 70px);
+    padding: clamp(76px, 8vw, 112px) clamp(28px, 6vw, 72px) clamp(64px, 7vw, 92px);
+  }
   .hero-panel {
     border-left: 0;
     border-top: 1px solid rgba(241, 238, 229, 0.22);
@@ -589,16 +728,16 @@ img { display: block; max-width: 100%; }
     padding-top: 24px;
   }
   .hero-stat { border-top: 0; padding: 0; }
-  .class-grid,
-  .elements-layout,
-  .elements-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .void-card { grid-column: 1 / -1; }
 }
 
 @media (max-width: 680px) {
   .section { padding: 64px 20px; }
-  .hero-inner { padding: 64px 20px 44px; }
-  .hero-logo { height: 62px; }
+  .hero { min-height: calc(100vh - 70px); }
+  .hero-inner { min-height: calc(100vh - 70px); padding: 72px 20px 52px; }
+  .hero-logo { height: 62px; margin-bottom: 36px; }
+  .hero-kicker { margin-bottom: 18px; }
+  .hero-subhead { margin-top: 22px; }
+  .hero-actions { gap: 12px; margin-top: 30px; }
   .hero-panel,
   .class-grid,
   .elements-layout,
@@ -609,6 +748,7 @@ img { display: block; max-width: 100%; }
   .btn { width: 100%; }
   .class-card { min-height: auto; }
   .facility-copy { min-height: auto; }
+  .grand-opening-inner { grid-template-columns: 1fr; }
   .hero-video-frame { display: none; }
 }
 
@@ -654,7 +794,7 @@ img { display: block; max-width: 100%; }
           <!-- launch-if showJanuaryEnrollmentSections -->
           <a href="{{ launch.enrollmentCtaUrl }}" class="btn btn-primary">{{ launch.enrollmentCtaLabel }}</a>
           <!-- /launch-if -->
-          <a href="/programs.html" class="btn btn-light">Explore Programs</a>
+          <a href="/programs.html" class="btn btn-primary">Explore Programs</a>
           <a href="/schedule.html" class="btn btn-outline-light">View Schedule</a>
         </div>
       </div>
@@ -739,7 +879,7 @@ img { display: block; max-width: 100%; }
       </div>
 
       <div class="class-grid">
-        <article class="class-card" style="--accent: var(--sage);">
+        <article class="class-card class-card--mini-ninjas" style="--accent: var(--lavender);">
           <div class="class-photo"><img src="https://lh3.googleusercontent.com/d/1FhgsAk26KtPTugHuVgljQk4L3aBMcXBD" alt="Young child running through an obstacle course at Elemental 5"></div>
           <div class="class-body">
             <p class="age">Ages 3-5</p>
@@ -753,7 +893,7 @@ img { display: block; max-width: 100%; }
           </div>
         </article>
 
-        <article class="class-card featured" style="--accent: var(--water);">
+        <article class="class-card featured class-card--ninfit" style="--accent: var(--ochre);">
           <div class="class-photo"><img src="https://lh3.googleusercontent.com/d/1rDDLig9sQWATGE33wqH_zj7Kl698Hydy" alt="NinFit class in session"></div>
           <div class="class-body">
             <p class="age">Recommended &middot; Ages 5-12</p>
@@ -767,7 +907,7 @@ img { display: block; max-width: 100%; }
           </div>
         </article>
 
-        <article class="class-card" style="--accent: var(--air);">
+        <article class="class-card class-card--aerial" style="--accent: var(--deep-teal);">
           <div class="class-photo"><img src="Allie 1.jpg" alt="Elemental 5 aerial silks student training"></div>
           <div class="class-body">
             <p class="age">Specialty &middot; Ages 8+</p>
@@ -781,7 +921,7 @@ img { display: block; max-width: 100%; }
           </div>
         </article>
 
-        <article class="class-card" style="--accent: var(--earth);">
+        <article class="class-card class-card--martial-arts" style="--accent: var(--heather-red);">
           <div class="class-photo symbol-panel"><img src="element-fire.png" alt=""></div>
           <div class="class-body">
             <p class="age">Youth, teens &amp; adults</p>
@@ -795,6 +935,17 @@ img { display: block; max-width: 100%; }
           </div>
         </article>
       </div>
+    </div>
+  </section>
+
+  <section class="grand-opening-band" aria-labelledby="grand-opening-title">
+    <div class="grand-opening-inner">
+      <div>
+        <p class="section-kicker">January 2–3, 2027 · Grand Opening Weekend</p>
+        <h2 id="grand-opening-title">A new home for E5. A weekend to celebrate.</h2>
+        <p>Join us for a showcase on January 2 and open gyms on January 3 as Elemental 5 opens its new facility.</p>
+      </div>
+      <a href="/newsletter.html#grand-opening" class="btn btn-light">Grand Opening Details</a>
     </div>
   </section>
 
