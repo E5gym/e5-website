@@ -583,6 +583,10 @@ html, body {
 
 .bottom-link:hover { gap: 12px; }
 
+.schedule-mobile-selector {
+  display: none;
+}
+
 /* ── MOBILE ── */
 @media (max-width: 900px) {
   .hero, .schedule-section, .bottom-section {
@@ -593,6 +597,30 @@ html, body {
   .hero-right { border-radius: 4px; }
   .bottom-grid { grid-template-columns: 1fr; }
   .legend-grid { grid-template-columns: 1fr; }
+  .schedule-mobile-selector {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: -12px 0 16px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .schedule-mobile-selector select {
+    min-height: 42px;
+    padding: 8px 12px;
+    border: 1px solid rgba(20,28,24,0.2);
+    border-radius: 3px;
+    background: var(--bg1);
+    color: var(--dark);
+    font: inherit;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+  .schedule-table { min-width: 0; }
+  .schedule-table .mobile-day-hidden { display: none; }
 }
 </style>
 </head>
@@ -654,7 +682,7 @@ html, body {
         </div>
         <div class="legend-item">
           <div class="legend-dot" style="background:var(--c-teens);"></div>
-          <span class="legend-name">Teens and Adults</span>
+          <span class="legend-name">Adult Training</span>
         </div>
         <div class="legend-item">
           <div class="legend-dot" style="background:var(--c-echo);"></div>
@@ -677,6 +705,17 @@ html, body {
 <!-- ── SCHEDULE TABLE ── -->
 <section class="schedule-section">
   <p class="schedule-label">Current Schedule · Subject to change · Check iClassPro for live availability</p>
+  <div class="schedule-mobile-selector">
+    <label for="schedule-day-select">View day</label>
+    <select id="schedule-day-select" aria-label="Choose a day to view in the weekly schedule">
+      <option value="0">Monday</option>
+      <option value="1">Tuesday</option>
+      <option value="2">Wednesday</option>
+      <option value="3">Thursday</option>
+      <option value="4">Friday</option>
+      <option value="5">Saturday</option>
+    </select>
+  </div>
 
   <table class="schedule-table">
     <thead>
@@ -898,22 +937,78 @@ html, body {
         </td>
       </tr>
 
-      <!-- Teens and Adults -->
+      <!-- Adult Martial Arts -->
       <tr>
         <td>
           <div class="class-info" style="--row-color: var(--c-teens);">
-            <p class="class-name">Teens and Adults</p>
-            <p class="class-age">Ages 13+</p>
+            <p class="class-name">Adult Martial Arts</p>
+            <p class="class-age">Adults · E5 Movement pilot</p>
           </div>
         </td>
+        <td><div class="duration-cell"><span>1.5 hr</span></div></td>
+        <td><div class="time-slot" style="background:var(--c-teens-bg);"><span class="slot-time" style="--slot-text:var(--c-teens);">7:00 – 8:30 PM</span></div></td>
+        <td><div class="time-slot" style="background:var(--c-teens-bg);"><span class="slot-time" style="--slot-text:var(--c-teens);">7:00 – 8:30 PM</span></div></td>
+        <td><div class="time-slot" style="background:var(--c-teens-bg);"><span class="slot-time" style="--slot-text:var(--c-teens);">7:00 – 8:30 PM</span></div></td>
+        <td><div class="time-slot" style="background:var(--c-teens-bg);"><span class="slot-time" style="--slot-text:var(--c-teens);">7:00 – 8:30 PM</span></div></td>
+        <td><div class="time-slot empty"></div></td>
+        <td><div class="time-slot empty"></div></td>
+      </tr>
+
+      <!-- Coached E5 Movement -->
+      <tr>
+        <td><div class="class-info" style="--row-color: var(--c-teens);"><p class="class-name">Coached E5 Movement</p><p class="class-age">Adults · E5 Movement pilot</p></div></td>
+        <td><div class="duration-cell"><span>1 hr</span></div></td>
+        <td><div class="time-slot" style="background:var(--c-teens-bg);"><span class="slot-time" style="--slot-text:var(--c-teens);">6:00 – 7:00 AM</span></div></td>
+        <td><div class="time-slot" style="background:var(--c-teens-bg);"><span class="slot-time" style="--slot-text:var(--c-teens);">6:00 – 7:00 AM</span></div></td>
+        <td><div class="time-slot" style="background:var(--c-teens-bg);"><span class="slot-time" style="--slot-text:var(--c-teens);">6:00 – 7:00 AM</span></div></td>
+        <td><div class="time-slot" style="background:var(--c-teens-bg);"><span class="slot-time" style="--slot-text:var(--c-teens);">6:00 – 7:00 AM</span></div></td>
+        <td><div class="time-slot" style="background:var(--c-teens-bg);"><span class="slot-time" style="--slot-text:var(--c-teens);">6:00 – 7:00 AM</span></div></td>
+        <td><div class="time-slot empty"></div></td>
+      </tr>
+
+      <!-- E5 Movement Open Gym -->
+      <tr>
+        <td><div class="class-info" style="--row-color: var(--c-opengym);"><p class="class-name">E5 Movement Open Gym</p><p class="class-age">Adults · E5 Movement pilot</p></div></td>
+        <td><div class="duration-cell"><span>2 hr</span></div></td>
+        <td><div class="time-slot" style="background:var(--c-opengym-bg);"><span class="slot-time" style="--slot-text:var(--c-opengym);">Noon – 2:00 PM</span></div></td>
+        <td><div class="time-slot" style="background:var(--c-opengym-bg);"><span class="slot-time" style="--slot-text:var(--c-opengym);">Noon – 2:00 PM</span></div></td>
+        <td><div class="time-slot" style="background:var(--c-opengym-bg);"><span class="slot-time" style="--slot-text:var(--c-opengym);">Noon – 2:00 PM</span></div></td>
+        <td><div class="time-slot" style="background:var(--c-opengym-bg);"><span class="slot-time" style="--slot-text:var(--c-opengym);">Noon – 2:00 PM</span></div></td>
+        <td><div class="time-slot empty"></div></td>
+        <td><div class="time-slot empty"></div></td>
+      </tr>
+
+      <!-- Adult Aerial Silks -->
+      <tr>
+        <td><div class="class-info" style="--row-color: var(--c-silks);"><p class="class-name">Adult Aerial Silks</p><p class="class-age">Adults · Included in pilot</p></div></td>
+        <td><div class="duration-cell"><span>1 hr</span></div></td>
+        <td><div class="time-slot" style="background:var(--c-silks-bg);"><span class="slot-time" style="--slot-text:var(--c-silks);">8:30 – 9:30 PM</span></div></td>
+        <td><div class="time-slot empty"></div></td>
+        <td><div class="time-slot empty"></div></td>
+        <td><div class="time-slot empty"></div></td>
+        <td><div class="time-slot empty"></div></td>
+        <td><div class="time-slot empty"></div></td>
+      </tr>
+
+      <!-- Adult Aerial Straps -->
+      <tr>
+        <td><div class="class-info" style="--row-color: var(--c-silks);"><p class="class-name">Adult Aerial Straps</p><p class="class-age">Adults · Included in pilot</p></div></td>
         <td><div class="duration-cell"><span>1 hr</span></div></td>
         <td><div class="time-slot empty"></div></td>
+        <td><div class="time-slot" style="background:var(--c-silks-bg);"><span class="slot-time" style="--slot-text:var(--c-silks);">7:30 – 8:30 PM</span></div></td>
         <td><div class="time-slot empty"></div></td>
-        <td>
-          <div class="time-slot" style="background:var(--c-teens-bg);">
-            <span class="slot-time" style="--slot-text:var(--c-teens);">7:30 PM</span>
-          </div>
-        </td>
+        <td><div class="time-slot empty"></div></td>
+        <td><div class="time-slot empty"></div></td>
+        <td><div class="time-slot empty"></div></td>
+      </tr>
+
+      <!-- Adult Open Gym -->
+      <tr>
+        <td><div class="class-info" style="--row-color: var(--c-opengym);"><p class="class-name">Adult Open Gym</p><p class="class-age">Wednesday · Included in pilot</p></div></td>
+        <td><div class="duration-cell"><span>1.5 hr</span></div></td>
+        <td><div class="time-slot empty"></div></td>
+        <td><div class="time-slot empty"></div></td>
+        <td><div class="time-slot" style="background:var(--c-opengym-bg);"><span class="slot-time" style="--slot-text:var(--c-opengym);">7:30 – 9:00 PM</span></div></td>
         <td><div class="time-slot empty"></div></td>
         <td><div class="time-slot empty"></div></td>
         <td><div class="time-slot empty"></div></td>
@@ -994,6 +1089,7 @@ html, body {
 
     </tbody>
   </table>
+  <p class="schedule-label" style="margin-top:16px;margin-bottom:0;">Adult pilot sessions are included; overlapping sessions are alternatives and cannot be attended simultaneously.</p>
 </section>
 
 <!-- ── BOTTOM ── -->
@@ -1020,6 +1116,28 @@ html, body {
 
   </div>
 </section>
+
+<script>
+  (function () {
+    var selector = document.getElementById('schedule-day-select');
+    var table = document.querySelector('.schedule-table');
+    if (!selector || !table) return;
+
+    function showSelectedDay() {
+      var selectedColumn = Number(selector.value) + 2;
+      table.querySelectorAll('tr').forEach(function (row) {
+        Array.prototype.forEach.call(row.children, function (cell, index) {
+          if (index >= 2) {
+            cell.classList.toggle('mobile-day-hidden', index !== selectedColumn);
+          }
+        });
+      });
+    }
+
+    selector.addEventListener('change', showSelectedDay);
+    showSelectedDay();
+  }());
+</script>
 
 <!-- ── SHARED FOOTER ── -->
 <div id="site-footer"></div>

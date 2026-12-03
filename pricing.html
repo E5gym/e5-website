@@ -712,6 +712,69 @@ html, body {
 
 .discount-table tr:last-child td { border-bottom: none; }
 
+.adult-pilot-section {
+  width: 100%;
+  background: var(--bg1);
+  padding: 68px 72px;
+}
+
+.adult-pilot-card {
+  background:
+    radial-gradient(circle at 88% 84%, rgba(196,146,42,0.18), transparent 52%),
+    linear-gradient(135deg, #173D2A, #10251B 58%, #0B1812);
+  border-radius: 4px;
+  color: var(--white);
+  padding: 36px;
+}
+
+.adult-pilot-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 20px;
+}
+
+.adult-pilot-price {
+  flex-shrink: 0;
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(24px, 3vw, 36px);
+  font-weight: 900;
+  color: var(--gold);
+  white-space: nowrap;
+}
+
+.adult-pilot-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+
+.adult-pilot-table th,
+.adult-pilot-table td {
+  padding: 11px 12px;
+  border-bottom: 1px solid rgba(255,255,255,0.12);
+  text-align: left;
+  line-height: 1.4;
+}
+
+.adult-pilot-table th {
+  color: var(--gold);
+  font-family: 'Montserrat', sans-serif;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.adult-pilot-table td {
+  color: rgba(255,255,255,0.82);
+  font-size: 13px;
+}
+
+.adult-pilot-table tr:last-child td { border-bottom: 0; }
+.adult-pilot-schedule-note { margin-top: 12px; color: rgba(255,255,255,0.58); font-size: 12px; line-height: 1.6; }
+.adult-pilot-include { margin-top: 12px; color: var(--gold); font-weight: 800; }
+
 /* ── DROP-INS AND PASSES ── */
 .extras-section {
   width: 100%;
@@ -1022,6 +1085,7 @@ html, body {
 
 @media (max-width: 900px) {
   .hero, .tuition-section, .membership-section,
+  .adult-pilot-section,
   .discounts-section, .extras-section, .cta-section,
   .founding-section {
     padding-left: 28px; padding-right: 28px;
@@ -1036,6 +1100,7 @@ html, body {
   .cta-section { flex-direction: column; align-items: flex-start; }
   .mem-rates { flex-direction: column; }
   .founding-grid { grid-template-columns: 1fr; }
+  .adult-pilot-head { flex-direction: column; }
 }
 
 @media (max-width: 560px) {
@@ -1153,7 +1218,7 @@ html, body {
   <div style="margin-top:28px;margin-bottom:0;background:var(--dark);border-radius:4px;padding:20px 28px;display:flex;align-items:flex-start;gap:16px;border-left:4px solid var(--red);">
     <div>
       <p style="font-family:'Montserrat',sans-serif;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.08em;color:var(--red);margin-bottom:5px;">Effective June 1, 2026</p>
-      <p style="font-size:13px;color:rgba(255,255,255,0.65);line-height:1.7;">Tuition rates have been updated to help support the new facility and continued investment in coaching and programming. <strong style="color:rgba(255,255,255,0.85);">Mini Ninjas monthly tuition is unchanged at $79/month. Mini Ninjas drop-ins are $30 by card or $25 cash.</strong> To access previous tuition rates for two years, ask us about Founding Membership.</p>
+      <p style="font-size:13px;color:rgba(255,255,255,0.65);line-height:1.7;">Tuition rates have been updated to help support the new facility and continued investment in coaching and programming. <strong style="color:rgba(255,255,255,0.85);">Mini Ninjas monthly tuition is unchanged at $79/month. Mini Ninjas drop-ins are $30 by card or $25 cash.</strong> There is no annual membership fee. Monthly tuition and other program charges are listed separately.</p>
     </div>
   </div>
 
@@ -1220,7 +1285,7 @@ html, body {
   <div class="discounts-grid">
 
     <div class="discount-card">
-      <p class="discount-title">Same Student: Multiple Classes</p>
+      <p class="discount-title">Multiple classes — same student</p>
       <table class="discount-table">
         <thead>
           <tr>
@@ -1231,7 +1296,7 @@ html, body {
         <tbody>
           <tr>
             <td>First class</td>
-            <td>Full price ($79/mo)</td>
+            <td>Full tuition</td>
           </tr>
           <tr>
             <td>Second class</td>
@@ -1246,47 +1311,66 @@ html, body {
     </div>
 
     <div class="discount-card dark">
-      <p class="discount-title">Multiple Kids in the Family</p>
+      <p class="discount-title">Sibling discounts</p>
       <table class="discount-table">
         <thead>
           <tr>
-            <th>Child and Class</th>
-            <th style="text-align:right;">Discount</th>
+            <th>Child</th>
+            <th>First class</th>
+            <th>Second class</th>
+            <th>Third class</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td>2nd child, 1st class</td>
+            <td>Second child</td>
             <td>10% off</td>
-          </tr>
-          <tr>
-            <td>2nd child, 2nd class</td>
             <td>50% off</td>
-          </tr>
-          <tr>
-            <td>2nd child, 3rd class</td>
             <td>75% off</td>
           </tr>
           <tr>
-            <td>3rd child, 1st class</td>
+            <td>Third child</td>
             <td>15% off</td>
-          </tr>
-          <tr>
-            <td>3rd child, 2nd class</td>
             <td>75% off</td>
-          </tr>
-          <tr>
-            <td>3rd child, 3rd class</td>
-            <td>Free</td>
-          </tr>
-          <tr>
-            <td>4th child</td>
             <td>Free</td>
           </tr>
         </tbody>
       </table>
+      <p class="discount-note" style="margin-top:16px;font-size:12px;color:rgba(255,255,255,0.65);">4th child: Free.</p>
     </div>
 
+  </div>
+  <p style="margin-top:14px;font-size:12px;color:var(--soft);">Discounts listed apply to class tuition.</p>
+</section>
+
+<!-- ── ADULT MOVEMENT PILOT ── -->
+<section class="adult-pilot-section" id="adult-training">
+  <p class="section-label">Adult training · Six-week pilot</p>
+  <div class="adult-pilot-card">
+    <div class="adult-pilot-head">
+      <div>
+        <h2 class="section-headline" style="font-size:clamp(28px,4vw,48px);color:var(--white);">E5 Movement —<br><em style="color:var(--gold);">Six-Week Adult Training Pilot</em></h2>
+        <p style="max-width:760px;margin-top:16px;color:rgba(255,255,255,0.72);font-size:14px;line-height:1.7;">Build strength, mobility, coordination, and confidence with access to coached movement classes, martial arts, aerial training, and open gym.</p>
+      </div>
+      <p class="adult-pilot-price">$250 · Six weeks</p>
+    </div>
+    <p style="font-family:'Montserrat',sans-serif;font-size:clamp(17px,2vw,22px);font-weight:900;color:var(--gold);">One program. Access to all of these training times.</p>
+    <table class="adult-pilot-table">
+      <thead>
+        <tr><th>Training option</th><th>Days</th><th>Time</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Coached E5 Movement</td><td>Monday–Friday</td><td>6–7 AM</td></tr>
+        <tr><td>E5 Movement Open Gym</td><td>Monday–Thursday</td><td>Noon–2 PM</td></tr>
+        <tr><td>Adult Martial Arts</td><td>Monday–Thursday</td><td>7–8:30 PM</td></tr>
+        <tr><td>Adult Aerial Silks</td><td>Monday</td><td>8:30–9:30 PM</td></tr>
+        <tr><td>Adult Aerial Straps</td><td>Tuesday</td><td>7:30–8:30 PM</td></tr>
+        <tr><td>Adult Open Gym <strong>(included in pilot)</strong></td><td>Wednesday</td><td>7:30–9 PM</td></tr>
+      </tbody>
+    </table>
+    <p class="adult-pilot-include">Aerial classes are included during the initial six-week pilot.</p>
+    <p class="adult-pilot-schedule-note">This timetable lists all available sessions; overlapping sessions cannot be attended simultaneously.</p>
+    <a href="https://portal.iclasspro.com/elemental5/dashboard" target="_blank" rel="noopener" class="cta-btn-primary" style="margin-top:22px;">Enroll in E5 Movement →</a>
   </div>
 </section>
 
@@ -1373,6 +1457,7 @@ html, body {
     </div>
 
   </div>
+  <p class="extra-note" style="max-width:760px;margin-top:18px;">Makeup tokens never expire and remain available on your account. They may be used for eligible class makeups while your student is actively enrolled in classes. Makeup tokens cannot be used for Open Gyms.</p>
 </section>
 
 <!-- ── FOUNDING MEMBERSHIP ── -->
