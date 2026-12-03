@@ -352,8 +352,8 @@ fetch('/Partials/nav.html').then(response=>response.text()).then(html=>{document
         <h1 id="program-title">NinFit Beginner</h1>
         <p class="hero-line">Parkour, tumbling, trampoline, and ninja-style movement for kids learning how to train with courage and control.</p>
         <div class="hero-actions">
-          <a href="/schedule.html" class="btn btn-light">View Schedule</a>
-          <a href="/pricing.html" class="btn btn-outline" style="color: var(--paper); border-color: rgba(241,238,229,0.42);">View Pricing</a>
+          <a href="/schedule.html#weekly-schedule" class="btn btn-light">View Schedule</a>
+          <a href="/schedule.html#tuition" class="btn btn-outline" style="color: var(--paper); border-color: rgba(241,238,229,0.42);">View Pricing</a>
         </div>
         <p class="hero-note">Video from the original E5 NinFit program page</p>
       </div>
@@ -403,12 +403,12 @@ fetch('/Partials/nav.html').then(response=>response.text()).then(html=>{document
       </div>
       <div class="links-panel">
         <a
-          href="/schedule.html"
+          href="/schedule.html#weekly-schedule"
           class="btn btn-light js-launch-cta"
           data-launch-phase="{{ launch.launchPhase }}"
           data-enrolling-label="{{ launch.enrollmentCtaLabel }}"
           data-enrolling-url="{{ launch.enrollmentCtaUrl }}">View Schedule</a>
-        <a href="/pricing.html" class="btn btn-outline" style="color: var(--paper); border-color: rgba(241,238,229,0.42);">View Pricing</a>
+        <a href="/schedule.html#tuition" class="btn btn-outline" style="color: var(--paper); border-color: rgba(241,238,229,0.42);">View Pricing</a>
         <a href="https://portal.iclasspro.com/elemental5/dashboard" target="_blank" rel="noopener" class="btn btn-outline" style="color: var(--paper); border-color: rgba(241,238,229,0.42);">Student Portal</a>
         <p class="portal-link">Questions? <a href="/contact.html">Contact E5</a></p>
       </div>

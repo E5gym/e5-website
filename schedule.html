@@ -53,13 +53,10 @@ body {
 }
 a { color: inherit; }
 .page-wrap { max-width: 1240px; margin: 0 auto; padding: 0 28px; }
-.hero { padding: 54px 0 32px; }
+.hero { padding: 24px 0 18px; }
 .hero-panel {
-  display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(260px, 0.75fr);
-  gap: 30px;
-  align-items: end;
-  padding: clamp(30px, 6vw, 72px);
+  display: block;
+  padding: clamp(24px, 4vw, 42px);
   border-radius: 5px;
   color: var(--white);
   background:
@@ -77,17 +74,17 @@ a { color: inherit; }
 h1, h2, h3, p { margin-top: 0; }
 h1, h2, h3 { font-family: 'Montserrat', sans-serif; }
 h1 {
-  margin-bottom: 16px;
-  font-size: clamp(38px, 6.5vw, 72px);
-  line-height: .98;
+  margin-bottom: 8px;
+  font-size: clamp(28px, 4.2vw, 44px);
+  line-height: 1.08;
   letter-spacing: -.04em;
 }
-.month { display: block; margin-top: 14px; color: #9BC9AE; font-size: .5em; letter-spacing: .02em; }
-.hero-copy { max-width: 670px; margin-bottom: 0; color: rgba(255,255,255,.75); font-size: 17px; line-height: 1.65; }
+.month { color: #9BC9AE; font-size: .72em; letter-spacing: .02em; }
+.hero-copy { max-width: 780px; margin-bottom: 0; color: rgba(255,255,255,.75); font-size: 15px; line-height: 1.55; }
 .hero-aside { color: rgba(255,255,255,.62); font-size: 13px; line-height: 1.65; }
 .hero-aside strong { display: block; margin-bottom: 12px; color: var(--white); font: 800 12px/1.4 'Montserrat', sans-serif; letter-spacing: .08em; text-transform: uppercase; }
-.hero-actions, .jump-links { display: flex; flex-wrap: wrap; gap: 10px; }
-.hero-actions { margin-top: 24px; }
+.hero-actions, .jump-links, .section-links { display: flex; flex-wrap: wrap; gap: 10px; }
+.hero-actions { margin-top: 16px; }
 .button {
   display: inline-flex;
   align-items: center;
@@ -108,7 +105,7 @@ h1 {
 .button-secondary { border-color: rgba(255,255,255,.24); background: rgba(255,255,255,.08); }
 .button-secondary:hover { background: rgba(255,255,255,.16); }
 .jump-nav { padding: 0 0 28px; }
-.jump-links a {
+.section-links a, .jump-links a {
   padding: 9px 13px;
   border-radius: 3px;
   background: rgba(255,255,255,.58);
@@ -117,11 +114,11 @@ h1 {
   text-decoration: none;
 }
 .jump-links a:hover { background: var(--white); }
-.section { padding: 58px 0; }
+.section { padding: 38px 0; }
 .section-heading { max-width: 730px; margin-bottom: 26px; }
-.section-heading h2 { margin-bottom: 10px; font-size: clamp(27px, 4vw, 42px); letter-spacing: -.03em; }
+.section-heading h2 { margin-bottom: 8px; font-size: clamp(23px, 3.2vw, 34px); letter-spacing: -.03em; }
 .section-heading p { margin-bottom: 0; color: var(--body); font-size: 15px; line-height: 1.65; }
-.tuition-layout { display: grid; grid-template-columns: 1.3fr .7fr; gap: 16px; align-items: start; }
+.tuition-layout { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-items: start; }
 .panel {
   overflow: hidden;
   border-radius: 4px;
@@ -136,13 +133,20 @@ h1 {
 .rate-table th { color: var(--mid); font: 800 10px/1.4 'Montserrat', sans-serif; letter-spacing: .1em; text-transform: uppercase; }
 .rate-table td { font-size: 14px; }
 .rate-table td:last-child { color: var(--dark); font: 800 14px/1.4 'Montserrat', sans-serif; text-align: right; white-space: nowrap; }
+.adult-rate-table td:last-child { white-space: normal; }
 .rate-list { list-style: none; margin: 0; padding: 0 22px 16px; }
 .rate-list li { display: flex; justify-content: space-between; gap: 16px; padding: 13px 0; border-top: 1px solid rgba(20,28,24,.09); font-size: 13px; line-height: 1.45; }
 .rate-list strong { flex: 0 0 auto; font: 800 13px/1.45 'Montserrat', sans-serif; text-align: right; }
 .rate-footnote { margin: 0; padding: 0 22px 20px; color: var(--body); font-size: 12px; line-height: 1.6; }
+.program-notes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 16px; }
+.program-note { padding: 16px 18px; border-left: 3px solid var(--green); background: rgba(255,255,255,.5); }
+.program-note h3 { margin-bottom: 5px; font-size: 13px; }
+.program-note p { margin: 0; color: var(--body); font-size: 12px; line-height: 1.55; }
+.program-note a { color: #225D3A; font-weight: 700; text-underline-offset: 3px; }
 .rate-subsection { padding-top: 16px; border-top: 1px solid rgba(20,28,24,.12); }
 .rate-subsection .panel-heading { padding-top: 0; }
 .rate-list small { color: var(--body); font-size: 11px; }
+.rate-table a { color: #225D3A; font-weight: 700; text-underline-offset: 3px; }
 .schedule-section { background: var(--bg-soft); }
 .schedule-intro { display: flex; justify-content: space-between; gap: 20px; align-items: end; margin-bottom: 26px; }
 .schedule-intro .section-heading { margin-bottom: 0; }
@@ -155,7 +159,10 @@ h1 {
   box-shadow: 0 10px 24px rgba(20,28,24,.045);
   scroll-margin-top: 24px;
 }
-.day-card h3 {
+.day-card summary {
+  display: block;
+  cursor: pointer;
+  list-style: none;
   margin: 0;
   padding: 16px 19px;
   background: var(--dark);
@@ -163,7 +170,14 @@ h1 {
   font-size: 14px;
   letter-spacing: .06em;
   text-transform: uppercase;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 800;
 }
+.day-card summary::-webkit-details-marker { display: none; }
+.day-card summary::after { content: "+"; float: right; color: #9BC9AE; font-size: 18px; line-height: 1; }
+.day-card[open] summary::after { content: "−"; }
+.day-card summary:focus-visible { outline: 3px solid var(--gold); outline-offset: -3px; }
+.day-card > div { padding: 7px 19px 2px; color: var(--body); font-size: 12px; line-height: 1.5; }
 .day-card ul { list-style: none; margin: 0; padding: 5px 19px 12px; }
 .day-card li {
   display: grid;
@@ -178,22 +192,14 @@ h1 {
 .class-time { color: var(--mid); font: 800 11px/1.5 'Montserrat', sans-serif; }
 .class-name { color: var(--dark); font-weight: 700; }
 .class-note { display: block; margin-top: 2px; color: var(--body); font-size: 12px; font-weight: 400; }
-.program-section { background: var(--bg); }
-.program-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-.program-card {
-  padding: 22px;
-  border-left: 3px solid var(--green);
-  border-radius: 3px;
-  background: rgba(255,255,255,.58);
-}
-.program-card h3 { margin-bottom: 8px; font-size: 15px; }
-.program-card p { margin-bottom: 12px; color: var(--body); font-size: 13px; line-height: 1.6; }
-.program-card p:last-of-type { margin-bottom: 12px; }
-.program-card a { color: #225D3A; font: 800 10px/1.4 'Montserrat', sans-serif; letter-spacing: .08em; text-decoration-thickness: 1px; text-underline-offset: 3px; text-transform: uppercase; }
-.program-card ul { margin: 0 0 14px; padding-left: 19px; color: var(--body); font-size: 13px; line-height: 1.6; }
-.program-card--blue { border-color: var(--blue); }
-.program-card--purple { border-color: var(--purple); }
-.program-card--gold { border-color: var(--gold); }
+.open-gym-section { background: var(--bg); }
+.open-gym-grid, .event-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.open-gym-grid .panel, .event-card { min-width: 0; }
+.event-card { padding: 22px; border-left: 3px solid var(--gold); border-radius: 4px; background: rgba(255,255,255,.62); }
+.event-card h3 { margin-bottom: 7px; font-size: 15px; }
+.event-card p { margin-bottom: 12px; color: var(--body); font-size: 13px; line-height: 1.6; }
+.event-card p:last-child { margin-bottom: 0; }
+.event-card a { display: inline-block; margin: 0 12px 8px 0; color: #225D3A; font: 800 10px/1.4 'Montserrat', sans-serif; letter-spacing: .08em; text-decoration-thickness: 1px; text-underline-offset: 3px; text-transform: uppercase; }
 .enrollment { background: var(--dark); color: var(--white); }
 .enrollment .section-heading p { color: rgba(255,255,255,.65); }
 .enrollment-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
@@ -202,26 +208,20 @@ h1 {
 .enrollment-card p { margin-bottom: 16px; color: rgba(255,255,255,.65); font-size: 13px; line-height: 1.6; }
 .enrollment-card .button { width: 100%; }
 .enrollment-card .button-secondary { color: var(--white); }
-.party-section { padding: 38px 0; }
-.party-panel { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 25px 28px; border-radius: 4px; background: var(--gold-soft); }
-.party-panel h2 { margin-bottom: 6px; font-size: 19px; }
-.party-panel p { margin: 0; color: var(--body); font-size: 13px; line-height: 1.6; }
-.party-panel .button { flex: 0 0 auto; }
-.footer-space { height: 1px; }
+.events-section { background: var(--bg-soft); }
 
 @media (max-width: 760px) {
   .page-wrap { padding-right: 18px; padding-left: 18px; }
-  .hero { padding-top: 22px; }
-  .hero-panel { grid-template-columns: 1fr; gap: 24px; padding: 28px 23px; }
+  .hero { padding-top: 16px; }
+  .hero-panel { padding: 24px 20px; }
   .hero-copy { font-size: 15px; }
   .hero-aside { max-width: 520px; }
   .section { padding: 42px 0; }
-  .tuition-layout, .day-grid, .program-grid, .enrollment-grid { grid-template-columns: 1fr; }
+  .tuition-layout, .day-grid, .open-gym-grid, .event-grid, .enrollment-grid, .program-notes { grid-template-columns: 1fr; }
+  .day-card:not([open]) > ul, .day-card:not([open]) > div { display: none; }
   .schedule-intro { display: block; }
   .schedule-intro .button { margin-top: 16px; }
   .day-card li { grid-template-columns: 108px minmax(0, 1fr); gap: 10px; }
-  .party-panel { display: block; padding: 22px; }
-  .party-panel .button { margin-top: 17px; width: 100%; }
 }
 @media (max-width: 400px) {
   .hero-actions { display: grid; }
@@ -248,112 +248,94 @@ h1 {
 <main id="main-content">
   <header class="hero page-wrap">
     <div class="hero-panel">
-      <div>
-        <p class="eyebrow">Elemental 5 · Salida, Colorado</p>
-        <h1>Tuition &amp; Schedule<span class="month">January 2027</span></h1>
-        <p class="hero-copy">Find your place to train—from Mini Ninjas and youth movement classes to aerial arts, martial arts, and adult fitness.</p>
-        <div class="hero-actions">
-          <a class="button" href="https://portal.iclasspro.com/elemental5/dashboard" target="_blank" rel="noopener">Enroll for January 2027</a>
-          <a class="button button-secondary" href="mailto:gym@elementalfive.com?subject=Help%20choosing%20a%20class">Help choosing a class</a>
-        </div>
+      <p class="eyebrow">Elemental 5 · Salida, Colorado</p>
+      <h1>Tuition &amp; Schedule <span class="month">— January 2027</span></h1>
+      <p class="hero-copy">Find your place to train—from Mini Ninjas and youth movement classes to aerial arts, martial arts, and adult fitness.</p>
+      <div class="hero-actions">
+        <a class="button" href="https://portal.iclasspro.com/elemental5/dashboard" target="_blank" rel="noopener">Enroll for January 2027</a>
       </div>
-      <aside class="hero-aside">
-        <strong>Find it fast</strong>
-        Compare monthly tuition, check class times by day, explore program notes, or go straight to enrollment. Class availability and enrollment are managed through the student portal.
-      </aside>
     </div>
   </header>
 
   <nav class="jump-nav page-wrap" aria-label="Page sections">
-    <div class="jump-links">
-      <a href="#programs">Programs</a>
-      <a href="#tuition">Tuition &amp; Open Gym</a>
-      <a href="#schedule">Weekly schedule</a>
+    <div class="section-links">
+      <a href="#tuition">Tuition</a>
+      <a href="#weekly-schedule">Weekly Schedule</a>
+      <a href="#open-gym">Open Gym</a>
       <a href="#enrollment">Enrollment</a>
-      <a href="#parties">Birthday parties</a>
     </div>
   </nav>
 
   <section class="section page-wrap" id="tuition" aria-labelledby="tuition-title">
     <div class="section-heading">
       <p class="section-kicker">January 2027 rates</p>
-      <h2 id="tuition-title">Tuition &amp; Open Gym</h2>
-      <p>Monthly class rates below cover one class per week. Separate program rates are shown where they are already established.</p>
+      <h2 id="tuition-title">Tuition</h2>
+      <p>Monthly youth class rates cover one class per week.</p>
     </div>
     <div class="tuition-layout">
       <div class="panel">
         <div class="panel-heading">
-          <h3>Monthly tuition</h3>
-          <p>One class per week</p>
+          <h3>Youth programs</h3>
         </div>
         <table class="rate-table">
-          <thead><tr><th scope="col">Program</th><th scope="col">Monthly tuition</th></tr></thead>
+          <thead><tr><th scope="col">Program</th><th scope="col">Tuition</th></tr></thead>
           <tbody>
-            <tr><td>NinFit Level 1</td><td>$89</td></tr>
-            <tr><td>TX3 Youth</td><td>$89</td></tr>
-            <tr><td>Youth Aerial Silks</td><td>$97</td></tr>
-            <tr><td>Youth Martial Arts</td><td>$89</td></tr>
+            <tr><td><a href="/ninfit.html">NinFit Level 1 / Beginner</a></td><td>$89/month</td></tr>
+            <tr><td><a href="/ninfit.html">NinFit Intermediate</a></td><td>$134/month</td></tr>
+            <tr><td><a href="/tx3-page.html">TX3 Youth</a></td><td>$89/month</td></tr>
+            <tr><td><a href="/aerial-silks-page.html">Youth Aerial Silks</a></td><td>$97/month</td></tr>
+            <tr><td><a href="/elemental-martial-arts.html">Youth Martial Arts</a></td><td>$89/month</td></tr>
+            <tr><td><a href="/mini-ninjas">Mini Ninjas</a><br><small>One class per week</small></td><td>$79/month</td></tr>
+            <tr><td><a href="/echo-performance-troupe.html">Echo</a><br><small>Four days per week · by invitation</small></td><td>$425/month</td></tr>
           </tbody>
         </table>
       </div>
       <div class="panel">
         <div class="panel-heading">
-          <h3>Other confirmed rates</h3>
-          <p>Monthly rates and pilot or add-on prices are listed separately below.</p>
+          <h3>Adult training</h3>
+          <p>Adult martial arts enrollment is through E5 Movement.</p>
         </div>
-        <ul class="rate-list">
-          <li><span>Mini Ninjas<br><small>One class per week</small></span><strong>$79/mo</strong></li>
-          <li><span>NinFit Intermediate<br><small>One 1.5-hour class per week</small></span><strong>$134/mo</strong></li>
-          <li><span>E5 Echo<br><small>Four days per week · by invitation</small></span><strong>$425/mo</strong></li>
-        </ul>
-        <div class="rate-subsection">
-          <div class="panel-heading">
-            <h3>Pilot &amp; monthly add-ons</h3>
-            <p>Pilot tuition and monthly Open Gym options.</p>
-          </div>
-          <ul class="rate-list">
-            <li><span>E5 Movement — six-week pilot<br><small>Adult martial arts access is through this pilot</small></span><strong>$250</strong></li>
-            <li><span>Ninja Tot Open Gym</span><strong>$60/mo</strong></li>
-            <li><span>Unlimited Open Gym add-on<br><small>With class enrollment</small></span><strong>+$30/mo</strong></li>
-          </ul>
-        </div>
-        <p class="rate-footnote">Contact us about programs without a listed rate. Adult martial arts access is through the E5 Movement six-week pilot.</p>
-      </div>
-      <div class="panel">
-        <div class="panel-heading">
-          <h3>Open Gym</h3>
-          <p>Drop-in and visit passes are separate from monthly billing.</p>
-        </div>
-        <table class="rate-table">
-          <thead><tr><th scope="col">Option</th><th scope="col">Price</th></tr></thead>
+        <table class="rate-table adult-rate-table">
+          <thead><tr><th scope="col">Program</th><th scope="col">Tuition</th></tr></thead>
           <tbody>
-            <tr><td>Drop-in</td><td>$15</td></tr>
-            <tr><td>10-visit punch pass</td><td>$145</td></tr>
-            <tr><td>20-visit punch pass</td><td>$250</td></tr>
+            <tr><td>E5 Movement · six-week pilot<br><small>Includes adult martial arts access</small><br><a href="https://portal.iclasspro.com/elemental5/dashboard" target="_blank" rel="noopener">Enroll through E5 Movement</a></td><td>$250</td></tr>
+            <tr><td>Adult Aerial</td><td>Flat, one-time payment · no rollover</td></tr>
           </tbody>
         </table>
-        <p class="rate-footnote">Ninja Tot Open Gym is priced separately. General Open Gym prices above do not apply to it.</p>
       </div>
+    </div>
+    <div class="program-notes" aria-label="Program information">
+      <article class="program-note">
+        <h3><a href="/programs.html">E5 Movement</a></h3>
+        <p>Adult fitness and movement training that builds strength, coordination, mobility, and confidence.</p>
+      </article>
+      <article class="program-note">
+        <h3>E5 Movement Open Gym</h3>
+        <p>Follow that morning’s coached workout at your own pace during the noon–2 PM training window. <a href="#weekly-schedule">See times</a>.</p>
+      </article>
+      <article class="program-note">
+        <h3><a href="/elemental-martial-arts.html">Youth Martial Arts</a></h3>
+        <p>Build confidence, coordination, and practical self-defense skills. Ages 5–7: 45 minutes; ages 8–12: 60 minutes.</p>
+      </article>
     </div>
   </section>
 
-  <section class="section schedule-section" id="schedule" aria-labelledby="schedule-title">
+  <section class="section schedule-section" id="weekly-schedule" aria-labelledby="schedule-title">
     <div class="page-wrap">
       <div class="schedule-intro">
         <div class="section-heading">
-          <p class="section-kicker">Classes &amp; Open Gym</p>
+          <p class="section-kicker">January 2027</p>
           <h2 id="schedule-title">Weekly schedule</h2>
-          <p>Browse each day for class start and end times. Check the student portal for current availability.</p>
+          <p>Class times include start and end times. Check the student portal for current availability.</p>
         </div>
-        <a class="button" href="https://portal.iclasspro.com/elemental5/dashboard" target="_blank" rel="noopener">Enroll for January 2027</a>
       </div>
-      <div class="jump-links" aria-label="Jump to a day">
+      <div class="jump-links day-nav" aria-label="Jump to a day">
         <a href="#monday">Monday</a><a href="#tuesday">Tuesday</a><a href="#wednesday">Wednesday</a>
         <a href="#thursday">Thursday</a><a href="#friday">Friday</a><a href="#saturday">Saturday</a>
       </div>
       <div class="day-grid" style="margin-top:16px;">
-        <article class="day-card" id="monday">
-          <h3>Monday</h3>
+        <details class="day-card" id="monday" open>
+          <summary>Monday</summary>
           <ul>
             <li><time class="class-time" datetime="06:00">6:00–7:00 AM</time><span class="class-name">E5 Movement</span></li>
             <li><time class="class-time" datetime="09:00">9:00–11:00 AM</time><span class="class-name">Ninja Tot Open Gym<span class="class-note">Walking through age 5, with a parent</span></span></li>
@@ -364,7 +346,7 @@ h1 {
             <li><time class="class-time" datetime="16:30">4:30–5:15 PM</time><span class="class-name">Youth Martial Arts<span class="class-note">Ages 5–7</span></span></li>
             <li><time class="class-time" datetime="17:30">5:30–7:30 PM</time><span class="class-name">Echo</span></li>
             <li><time class="class-time" datetime="17:30">5:30–6:30 PM</time><span class="class-name">TX3 Youth</span></li>
-            <li><time class="class-time" datetime="17:30">5:30–6:30 PM</time><span class="class-name">Youth Silks — Intermediate</span></li>
+            <li><time class="class-time" datetime="17:30">5:30–6:30 PM</time><span class="class-name">Youth Aerial Silks — Intermediate</span></li>
             <li><time class="class-time" datetime="17:30">5:30–6:30 PM</time><span class="class-name">Youth Martial Arts<span class="class-note">Ages 8–12</span></span></li>
             <li><time class="class-time" datetime="18:30">6:30–7:30 PM</time><span class="class-name">Advanced Aerial Silks &amp; Conditioning<span class="class-note">Separate enrollment from Echo · <a href="https://portal.iclasspro.com/elemental5/dashboard" target="_blank" rel="noopener">Enroll separately</a></span></span></li>
             <li><time class="class-time" datetime="18:30">6:30–7:30 PM</time><span class="class-name">Open Gym</span></li>
@@ -372,15 +354,15 @@ h1 {
             <li><time class="class-time" datetime="19:30">7:30–8:30 PM</time><span class="class-name">Aerial Hoop</span></li>
             <li><time class="class-time" datetime="20:30">8:30–9:30 PM</time><span class="class-name">Adult Aerial Silks</span></li>
           </ul>
-        </article>
-        <article class="day-card" id="tuesday">
-          <h3>Tuesday</h3>
+        </details>
+        <details class="day-card" id="tuesday" open>
+          <summary>Tuesday</summary>
           <ul>
             <li><time class="class-time" datetime="06:00">6:00–7:00 AM</time><span class="class-name">E5 Movement</span></li>
             <li><time class="class-time" datetime="12:00">12:00–2:00 PM</time><span class="class-name">E5 Movement Open Gym</span></li>
             <li><time class="class-time" datetime="16:30">4:30–5:30 PM</time><span class="class-name">NinFit Level 1<span class="class-note">Ages 5–8</span></span></li>
             <li><time class="class-time" datetime="16:30">4:30–5:30 PM</time><span class="class-name">NinFit Level 1<span class="class-note">Ages 9–12</span></span></li>
-            <li><time class="class-time" datetime="16:30">4:30–5:30 PM</time><span class="class-name">Youth Silks — Beginner</span></li>
+            <li><time class="class-time" datetime="16:30">4:30–5:30 PM</time><span class="class-name">Youth Aerial Silks — Beginner</span></li>
             <li><time class="class-time" datetime="16:30">4:30–5:15 PM</time><span class="class-name">Youth Martial Arts<span class="class-note">Ages 5–7</span></span></li>
             <li><time class="class-time" datetime="17:30">5:30–7:30 PM</time><span class="class-name">Echo — Performance &amp; Creation</span></li>
             <li><time class="class-time" datetime="17:30">5:30–7:00 PM</time><span class="class-name">NinFit Intermediate</span></li>
@@ -390,9 +372,9 @@ h1 {
             <li><time class="class-time" datetime="18:30">6:30–8:00 PM</time><span class="class-name">E5 Movement — Adult Martial Arts</span></li>
             <li><time class="class-time" datetime="19:30">7:30–8:30 PM</time><span class="class-name">Aerial Straps</span></li>
           </ul>
-        </article>
-        <article class="day-card" id="wednesday">
-          <h3>Wednesday</h3>
+        </details>
+        <details class="day-card" id="wednesday" open>
+          <summary>Wednesday</summary>
           <ul>
             <li><time class="class-time" datetime="06:00">6:00–7:00 AM</time><span class="class-name">E5 Movement</span></li>
             <li><time class="class-time" datetime="09:00">9:00–11:00 AM</time><span class="class-name">Ninja Tot Open Gym<span class="class-note">Walking through age 5, with a parent</span></span></li>
@@ -403,15 +385,15 @@ h1 {
             <li><time class="class-time" datetime="16:30">4:30–5:15 PM</time><span class="class-name">Youth Martial Arts<span class="class-note">Ages 5–7</span></span></li>
             <li><time class="class-time" datetime="17:30">5:30–7:30 PM</time><span class="class-name">Echo</span></li>
             <li><time class="class-time" datetime="17:30">5:30–6:30 PM</time><span class="class-name">TX3 Youth</span></li>
-            <li><time class="class-time" datetime="17:30">5:30–6:30 PM</time><span class="class-name">Youth Silks — Beginner</span></li>
+            <li><time class="class-time" datetime="17:30">5:30–6:30 PM</time><span class="class-name">Youth Aerial Silks — Beginner</span></li>
             <li><time class="class-time" datetime="17:30">5:30–6:30 PM</time><span class="class-name">Youth Martial Arts<span class="class-note">Ages 8–12</span></span></li>
             <li><time class="class-time" datetime="18:30">6:30–7:30 PM</time><span class="class-name">Open Gym</span></li>
             <li><time class="class-time" datetime="18:30">6:30–8:00 PM</time><span class="class-name">E5 Movement — Adult Martial Arts</span></li>
             <li><time class="class-time" datetime="19:30">7:30–9:00 PM</time><span class="class-name">Adult Open Gym</span></li>
           </ul>
-        </article>
-        <article class="day-card" id="thursday">
-          <h3>Thursday</h3>
+        </details>
+        <details class="day-card" id="thursday" open>
+          <summary>Thursday</summary>
           <ul>
             <li><time class="class-time" datetime="06:00">6:00–7:00 AM</time><span class="class-name">E5 Movement</span></li>
             <li><time class="class-time" datetime="12:00">12:00–2:00 PM</time><span class="class-name">E5 Movement Open Gym</span></li>
@@ -424,96 +406,86 @@ h1 {
             <li><time class="class-time" datetime="17:30">5:30–6:30 PM</time><span class="class-name">Youth Martial Arts<span class="class-note">Ages 8–12</span></span></li>
             <li><time class="class-time" datetime="18:30">6:30–8:00 PM</time><span class="class-name">E5 Movement — Adult Martial Arts</span></li>
           </ul>
-        </article>
-        <article class="day-card" id="friday">
-          <h3>Friday</h3>
+        </details>
+        <details class="day-card" id="friday" open>
+          <summary>Friday</summary>
           <ul>
             <li><time class="class-time" datetime="09:00">9:00–10:00 AM</time><span class="class-name">Mini Ninjas</span></li>
             <li><time class="class-time" datetime="10:00">10:00–11:30 AM</time><span class="class-name">Ninja Tot Open Gym<span class="class-note">Walking through age 5, with a parent</span></span></li>
             <li><time class="class-time" datetime="13:00">1:00–4:00 PM</time><span class="class-name">E5 Circus Fridays<span class="class-note">Select Fridays</span></span></li>
             <li><time class="class-time" datetime="17:30">5:30–7:00 PM</time><span class="class-name">Youth &amp; Teen Open Gym</span></li>
           </ul>
-        </article>
-        <article class="day-card" id="saturday">
-          <h3>Saturday</h3>
+        </details>
+        <details class="day-card" id="saturday" open>
+          <summary>Saturday</summary>
           <ul>
             <li><time class="class-time" datetime="10:00">10:00 AM–12:00 PM</time><span class="class-name">Birthday party booking window</span></li>
             <li><time class="class-time" datetime="12:30">12:30–2:30 PM</time><span class="class-name">Birthday party booking window</span></li>
             <li><time class="class-time" datetime="15:00">3:00–5:00 PM</time><span class="class-name">Birthday party booking window</span></li>
-            <li><time class="class-time" datetime="17:30">5:30–7:30 PM</time><span class="class-name">Open Gym — youth and teens</span></li>
+            <li><time class="class-time" datetime="17:30">5:30–7:30 PM</time><span class="class-name">Youth &amp; Teen Open Gym</span></li>
           </ul>
-        </article>
+        </details>
       </div>
     </div>
   </section>
 
-  <section class="section program-section page-wrap" id="programs" aria-labelledby="programs-title">
-    <div class="section-heading">
-      <p class="section-kicker">Choose a path</p>
-      <h2 id="programs-title">Program notes</h2>
-      <p>Quick details for choosing a class. Visit a program page to learn more.</p>
+  <section class="section open-gym-section" id="open-gym" aria-labelledby="open-gym-title">
+    <div class="page-wrap">
+      <div class="section-heading">
+        <p class="section-kicker">Flexible training</p>
+        <h2 id="open-gym-title">Open Gym</h2>
+        <p>General Open Gym drop-ins and punch passes are separate from monthly membership options.</p>
+      </div>
+      <div class="open-gym-grid">
+        <div class="panel">
+          <div class="panel-heading">
+            <h3>General Open Gym</h3>
+            <p>Drop-in and visit passes</p>
+          </div>
+          <table class="rate-table">
+            <thead><tr><th scope="col">Option</th><th scope="col">Price</th></tr></thead>
+            <tbody>
+              <tr><td>Drop-in</td><td>$15</td></tr>
+              <tr><td>10-visit punch pass</td><td>$145</td></tr>
+              <tr><td>20-visit punch pass</td><td>$250</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="panel">
+          <div class="panel-heading">
+            <h3>Monthly Open Gym options</h3>
+            <p>These are distinct from general Open Gym passes.</p>
+          </div>
+          <ul class="rate-list">
+            <li><span>Ninja Tot Open Gym<br><small>Walking through age 5 · parent participation required</small></span><strong>$60/month</strong></li>
+            <li><span>Unlimited Open Gym add-on<br><small>With class enrollment</small></span><strong>+$30/month</strong></li>
+          </ul>
+          <p class="rate-footnote">Ninja Tot Open Gym is a parent-participation session for young children; its monthly price is not a general Open Gym membership.</p>
+        </div>
+      </div>
     </div>
-    <div class="program-grid">
-      <article class="program-card">
-        <h3>E5 Movement</h3>
-        <p>Adult fitness and movement training that builds strength, coordination, mobility, and confidence.</p>
-        <a href="/programs.html">Explore programs</a>
-        <p><a href="https://portal.iclasspro.com/elemental5/dashboard" target="_blank" rel="noopener">View E5 Movement enrollment options</a></p>
-      </article>
-      <article class="program-card program-card--blue">
-        <h3>E5 Movement Open Gym</h3>
-        <p>Follow the workout from that morning’s coached class at your own pace during our noon–2 PM training window.</p>
-        <a href="#schedule">See weekly schedule</a>
-      </article>
-      <article class="program-card program-card--purple">
-        <h3>Youth Martial Arts</h3>
-        <p>Build confidence, coordination, and practical self-defense skills through age-appropriate martial arts training.</p>
-        <ul>
-          <li>Ages 5–7: 45-minute classes</li>
-          <li>Ages 8–12: 60-minute classes</li>
-          <li>Once-weekly tuition: $89/month</li>
-        </ul>
-        <a href="/elemental-martial-arts.html">Explore Elemental Martial Arts</a>
-      </article>
-      <article class="program-card program-card--gold">
-        <h3>Adult Martial Arts — E5 Movement</h3>
-        <p>Adult martial arts access is through the E5 Movement six-week pilot.</p>
-        <a href="https://portal.iclasspro.com/elemental5/dashboard" target="_blank" rel="noopener">Enroll in the E5 Movement pilot</a>
-      </article>
-      <article class="program-card">
-        <h3>Mini Ninjas</h3>
-        <p>Playful movement foundations for young athletes.</p>
-        <a href="/mini-ninjas">Explore Mini Ninjas</a>
-      </article>
-      <article class="program-card">
-        <h3>NinFit</h3>
-        <p>A progressive pathway for ninja fitness, parkour, obstacles, tumbling, and trampoline.</p>
-        <a href="/ninfit.html">Explore NinFit</a>
-      </article>
-      <article class="program-card program-card--blue">
-        <h3>TX3 Youth</h3>
-        <p>Trampoline, tumbling, and tricking for youth.</p>
-        <a href="/tx3-page.html">Explore TX3</a>
-      </article>
-      <article class="program-card program-card--purple">
-        <h3>Youth Aerial Silks</h3>
-        <p>Develop aerial technique, strength, and artistry.</p>
-        <a href="/aerial-silks-page.html">Explore Aerial Silks</a>
-      </article>
-      <article class="program-card program-card--gold">
-        <h3>Echo</h3>
-        <p>Performance and creation training by invitation.</p>
-        <a href="/echo-performance-troupe.html">Explore Echo</a>
-      </article>
-      <article class="program-card program-card--purple">
-        <h3>Adult Aerial</h3>
-        <p>Payment is a flat, one-time amount with no rollover.</p>
-      </article>
-      <article class="program-card">
-        <h3>E5 Circus Fridays</h3>
-        <p>$50 per event on select Fridays, 1–4 PM.</p>
-        <a href="/circus-fridays.html">Explore Circus Fridays</a>
-      </article>
+  </section>
+
+  <section class="section events-section" id="events" aria-labelledby="events-title">
+    <div class="page-wrap">
+      <div class="section-heading">
+        <p class="section-kicker">Special events</p>
+        <h2 id="events-title">Circus Fridays &amp; Birthday Parties</h2>
+      </div>
+      <div class="event-grid">
+        <article class="event-card">
+          <h3>E5 Circus Fridays</h3>
+          <p>$50 per event · select Fridays · 1:00–4:00 PM.</p>
+          <a href="/circus-fridays.html">Program details</a>
+          <a href="https://portal.iclasspro.com/elemental5/dashboard" target="_blank" rel="noopener">Check enrollment</a>
+        </article>
+        <article class="event-card">
+          <h3>Birthday Parties</h3>
+          <p>Saturday party booking windows are listed in the schedule. Party booking is separate from class enrollment.</p>
+          <a href="/parties-community-events.html">Party details</a>
+          <a href="https://portal.iclasspro.com/elemental5/dashboard" target="_blank" rel="noopener">Book a birthday party</a>
+        </article>
+      </div>
     </div>
   </section>
 
@@ -539,17 +511,31 @@ h1 {
     </div>
   </section>
 
-  <section class="party-section page-wrap" id="parties" aria-labelledby="parties-title">
-    <div class="party-panel">
-      <div>
-        <h2 id="parties-title">Birthday parties</h2>
-        <p>Saturday party booking windows are listed above. Party booking is separate from class enrollment.</p>
-      </div>
-      <a class="button" href="https://portal.iclasspro.com/elemental5/dashboard" target="_blank" rel="noopener">Book a birthday party</a>
-    </div>
-  </section>
 </main>
 
+<script>
+  (function () {
+    var days = document.querySelectorAll('.day-card');
+    var mobile = window.matchMedia('(max-width: 760px)');
+
+    function syncDayPanels() {
+      days.forEach(function (day) {
+        if (mobile.matches) day.removeAttribute('open');
+        else day.setAttribute('open', '');
+      });
+    }
+
+    document.querySelectorAll('.day-nav a').forEach(function (link) {
+      link.addEventListener('click', function () {
+        var day = document.getElementById(link.hash.slice(1));
+        if (day && day.tagName === 'DETAILS') day.open = true;
+      });
+    });
+
+    syncDayPanels();
+    mobile.addEventListener('change', syncDayPanels);
+  }());
+</script>
 <div id="site-footer"></div>
 <script>
   fetch('/Partials/footer.html')
