@@ -375,8 +375,8 @@ fetch('/Partials/nav.html').then(response=>response.text()).then(html=>{document
         <p class="hero-headline">Start anywhere. See how far you can go.</p>
         <p class="hero-line">One program. Nine levels. Years of possibility.</p>
         <div class="hero-actions">
-          <a href="/schedule.html" class="btn btn-light">View Schedule</a>
-          <a href="/pricing.html" class="btn btn-line">View Pricing</a>
+          <a href="/schedule.html#weekly-schedule" class="btn btn-light">View Schedule</a>
+          <a href="/schedule.html#tuition" class="btn btn-line">View Pricing</a>
         </div>
       </div>
     </div>
@@ -445,12 +445,12 @@ fetch('/Partials/nav.html').then(response=>response.text()).then(html=>{document
         <p>Level advancement is coach-observed</p>
       </div>
       <a
-        href="/schedule.html"
+        href="/schedule.html#weekly-schedule"
         class="btn btn-dark js-launch-cta"
         data-launch-phase="{{ launch.launchPhase }}"
         data-enrolling-label="{{ launch.enrollmentCtaLabel }}"
         data-enrolling-url="{{ launch.enrollmentCtaUrl }}">View Schedule</a>
-      <a href="/pricing.html" class="btn btn-outline">View Pricing</a>
+      <a href="/schedule.html#tuition" class="btn btn-outline">View Pricing</a>
       <a href="https://portal.iclasspro.com/elemental5/dashboard" target="_blank" rel="noopener" class="btn btn-outline">Student Portal</a>
     </div>
   </section>
