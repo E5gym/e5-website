@@ -134,6 +134,23 @@ h1 {
 .rate-table td { font-size: 14px; }
 .rate-table td:last-child { color: var(--dark); font: 800 14px/1.4 'Montserrat', sans-serif; text-align: right; white-space: nowrap; }
 .adult-rate-table td:last-child { white-space: normal; }
+.adult-pilot-details { padding: 16px 22px 20px; border-top: 1px solid rgba(20,28,24,.09); }
+.adult-pilot-tagline { margin-bottom: 12px; color: var(--dark); font: 800 14px/1.45 'Montserrat', sans-serif; }
+.adult-pilot-table { width: 100%; border-collapse: collapse; text-align: left; }
+.adult-pilot-table th, .adult-pilot-table td { padding: 9px 7px; border-top: 1px solid rgba(20,28,24,.09); font-size: 11px; line-height: 1.4; vertical-align: top; }
+.adult-pilot-table th { color: var(--mid); font: 800 9px/1.4 'Montserrat', sans-serif; letter-spacing: .06em; text-transform: uppercase; }
+.adult-pilot-table td:last-child { color: var(--dark); font-weight: 700; white-space: nowrap; }
+.adult-pilot-notes { margin: 12px 0 0; color: var(--body); font-size: 11px; line-height: 1.55; }
+.adult-pilot-notes p { margin: 6px 0 0; }
+.discounts-grid { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 14px; margin-top: 24px; }
+.discount-card { min-width: 0; padding: 18px; border-radius: 4px; background: rgba(255,255,255,.62); box-shadow: 0 12px 30px rgba(20,28,24,.06); }
+.discount-card h3 { margin-bottom: 10px; font-size: 13px; }
+.discount-table { width: 100%; border-collapse: collapse; table-layout: fixed; text-align: left; }
+.discount-table th, .discount-table td { padding: 9px 6px; border-top: 1px solid rgba(20,28,24,.09); font-size: 12px; line-height: 1.4; }
+.discount-table th { color: var(--mid); font: 800 9px/1.4 'Montserrat', sans-serif; letter-spacing: .04em; }
+.discount-table td:last-child { font-weight: 700; }
+.discount-policy { margin: 12px 0 0; color: var(--body); font-size: 11px; line-height: 1.55; }
+.tuition-policy-note { margin: 16px 0 0; color: var(--body); font-size: 12px; line-height: 1.6; }
 .rate-list { list-style: none; margin: 0; padding: 0 22px 16px; }
 .rate-list li { display: flex; justify-content: space-between; gap: 16px; padding: 13px 0; border-top: 1px solid rgba(20,28,24,.09); font-size: 13px; line-height: 1.45; }
 .rate-list strong { flex: 0 0 auto; font: 800 13px/1.45 'Montserrat', sans-serif; text-align: right; }
@@ -246,13 +263,16 @@ h1 {
   .hero-copy { font-size: 15px; }
   .hero-aside { max-width: 520px; }
   .section { padding: 42px 0; }
-  .tuition-layout, .open-gym-grid, .event-grid, .enrollment-grid, .program-notes { grid-template-columns: 1fr; }
+  .tuition-layout, .discounts-grid, .open-gym-grid, .event-grid, .enrollment-grid, .program-notes { grid-template-columns: 1fr; }
 }
 @media (max-width: 400px) {
   .hero-actions { display: grid; }
   .button { width: 100%; }
   .rate-table th, .rate-table td { padding: 12px 14px; }
   .panel-heading { padding-right: 14px; padding-left: 14px; }
+  .adult-pilot-details { padding-right: 14px; padding-left: 14px; }
+  .adult-pilot-table th, .adult-pilot-table td { padding-right: 4px; padding-left: 4px; font-size: 10px; }
+  .discount-card { padding: 14px; }
   .rate-list { padding-right: 14px; padding-left: 14px; }
   .rate-footnote { padding-right: 14px; padding-left: 14px; }
 }
@@ -309,6 +329,7 @@ h1 {
   <nav class="jump-nav page-wrap" aria-label="Page sections">
     <div class="section-links">
       <a href="#tuition">Tuition</a>
+      <a href="#adult-training">Adult Pilot</a>
       <a href="#weekly-schedule">Weekly Schedule</a>
       <a href="#open-gym">Open Gym</a>
       <a href="#enrollment">Enrollment</a>
@@ -341,16 +362,33 @@ h1 {
       </div>
       <div class="panel">
         <div class="panel-heading">
-          <h3>Adult training</h3>
-          <p>Adult martial arts enrollment is through E5 Movement.</p>
+          <h3 id="adult-training">E5 Movement — Six-Week Adult Training Pilot</h3>
+          <p>Build strength, mobility, coordination, and confidence with coached movement classes, martial arts, aerial training, and open gym.</p>
         </div>
         <table class="rate-table adult-rate-table">
           <thead><tr><th scope="col">Program</th><th scope="col">Tuition</th></tr></thead>
           <tbody>
-            <tr><td>E5 Movement · six-week pilot<br><small>Includes adult martial arts access</small><br><a href="https://portal.iclasspro.com/elemental5/dashboard" target="_blank" rel="noopener">Enroll through E5 Movement</a></td><td>$250</td></tr>
-            <tr><td>Adult Aerial</td><td>Flat, one-time payment · no rollover</td></tr>
+            <tr><td>One program · all listed training times<br><a href="https://portal.iclasspro.com/elemental5/dashboard" target="_blank" rel="noopener">Enroll through E5 Movement</a></td><td>$250<br><small>Six weeks</small></td></tr>
           </tbody>
         </table>
+        <div class="adult-pilot-details">
+          <p class="adult-pilot-tagline">One program. Access to all of these training times.</p>
+          <table class="adult-pilot-table">
+            <thead><tr><th scope="col">Training option</th><th scope="col">Days</th><th scope="col">Time</th></tr></thead>
+            <tbody>
+              <tr><td>Coached E5 Movement</td><td>Monday–Friday</td><td>6–7 AM</td></tr>
+              <tr><td>E5 Movement Open Gym</td><td>Monday–Thursday</td><td>Noon–2 PM</td></tr>
+              <tr><td>Adult Martial Arts</td><td>Monday–Thursday</td><td>7–8:30 PM</td></tr>
+              <tr><td>Adult Aerial Silks</td><td>Monday</td><td>8:30–9:30 PM</td></tr>
+              <tr><td>Adult Aerial Straps</td><td>Tuesday</td><td>7:30–8:30 PM</td></tr>
+              <tr><td>Adult Open Gym <strong>(included in pilot)</strong></td><td>Wednesday</td><td>7:30–9 PM</td></tr>
+            </tbody>
+          </table>
+          <div class="adult-pilot-notes">
+            <p><strong>Aerial classes are included during the initial six-week pilot.</strong></p>
+            <p>Overlapping sessions are options and cannot be attended simultaneously.</p>
+          </div>
+        </div>
       </div>
     </div>
     <div class="program-notes" aria-label="Program information">
@@ -367,6 +405,32 @@ h1 {
         <p>Build confidence, coordination, and practical self-defense skills. Ages 5–7: 45 minutes; ages 8–12: 60 minutes.</p>
       </article>
     </div>
+    <div class="discounts-grid" aria-label="Class tuition discounts">
+      <article class="discount-card">
+        <h3>Multiple classes — same student</h3>
+        <table class="discount-table">
+          <thead><tr><th scope="col">Class</th><th scope="col">Discount</th></tr></thead>
+          <tbody>
+            <tr><td>First class</td><td>Full tuition</td></tr>
+            <tr><td>Second class</td><td>25% off</td></tr>
+            <tr><td>Third class</td><td>50% off</td></tr>
+          </tbody>
+        </table>
+      </article>
+      <article class="discount-card">
+        <h3>Sibling discounts</h3>
+        <table class="discount-table">
+          <thead><tr><th scope="col">Child</th><th scope="col">First class</th><th scope="col">Second class</th><th scope="col">Third class</th></tr></thead>
+          <tbody>
+            <tr><td>Second child</td><td>10% off</td><td>50% off</td><td>75% off</td></tr>
+            <tr><td>Third child</td><td>15% off</td><td>75% off</td><td>Free</td></tr>
+            <tr><th scope="row" colspan="4">4th child: Free.</th></tr>
+          </tbody>
+        </table>
+      </article>
+    </div>
+    <p class="discount-policy">Discounts listed apply to class tuition.</p>
+    <p class="tuition-policy-note">There is no annual membership fee. Monthly youth class tuition and other program charges are listed separately.</p>
   </section>
 
   <section class="section schedule-section" id="weekly-schedule" aria-labelledby="schedule-title">
@@ -411,7 +475,7 @@ h1 {
         <div class="schedule-source">
         <section class="day-source" data-day="Monday">
           <ul>
-            <li><time class="class-time" datetime="06:00">6:00–7:00 AM</time><span class="class-name">E5 Movement</span></li>
+            <li><time class="class-time" datetime="06:00">6:00–7:00 AM</time><span class="class-name">Coached E5 Movement</span></li>
             <li><time class="class-time" datetime="09:00">9:00–11:00 AM</time><span class="class-name">Ninja Tot Open Gym<span class="class-note">Walking through age 5, with a parent</span></span></li>
             <li><time class="class-time" datetime="12:00">12:00–2:00 PM</time><span class="class-name">E5 Movement Open Gym</span></li>
             <li><time class="class-time" datetime="16:30">4:30–5:30 PM</time><span class="class-name">NinFit Level 1<span class="class-note">Ages 5–8</span></span></li>
@@ -431,7 +495,7 @@ h1 {
         </section>
         <section class="day-source" data-day="Tuesday">
           <ul>
-            <li><time class="class-time" datetime="06:00">6:00–7:00 AM</time><span class="class-name">E5 Movement</span></li>
+            <li><time class="class-time" datetime="06:00">6:00–7:00 AM</time><span class="class-name">Coached E5 Movement</span></li>
             <li><time class="class-time" datetime="12:00">12:00–2:00 PM</time><span class="class-name">E5 Movement Open Gym</span></li>
             <li><time class="class-time" datetime="16:30">4:30–5:30 PM</time><span class="class-name">NinFit Level 1<span class="class-note">Ages 5–8</span></span></li>
             <li><time class="class-time" datetime="16:30">4:30–5:30 PM</time><span class="class-name">NinFit Level 1<span class="class-note">Ages 9–12</span></span></li>
@@ -442,13 +506,13 @@ h1 {
             <li><time class="class-time" datetime="17:30">5:30–6:30 PM</time><span class="class-name">NinFit Beginner<span class="class-note">Ages 5–7</span></span></li>
             <li><time class="class-time" datetime="17:30">5:30–6:30 PM</time><span class="class-name">NinFit Beginner<span class="class-note">Ages 8–12</span></span></li>
             <li><time class="class-time" datetime="17:30">5:30–6:30 PM</time><span class="class-name">Youth Martial Arts<span class="class-note">Ages 8–12</span></span></li>
-            <li><time class="class-time" datetime="18:30">6:30–8:00 PM</time><span class="class-name">E5 Movement — Adult Martial Arts</span></li>
-            <li><time class="class-time" datetime="19:30">7:30–8:30 PM</time><span class="class-name">Aerial Straps</span></li>
+            <li><time class="class-time" datetime="19:00">7:00–8:30 PM</time><span class="class-name">E5 Movement — Adult Martial Arts</span></li>
+            <li><time class="class-time" datetime="19:30">7:30–8:30 PM</time><span class="class-name">Adult Aerial Straps</span></li>
           </ul>
         </section>
         <section class="day-source" data-day="Wednesday">
           <ul>
-            <li><time class="class-time" datetime="06:00">6:00–7:00 AM</time><span class="class-name">E5 Movement</span></li>
+            <li><time class="class-time" datetime="06:00">6:00–7:00 AM</time><span class="class-name">Coached E5 Movement</span></li>
             <li><time class="class-time" datetime="09:00">9:00–11:00 AM</time><span class="class-name">Ninja Tot Open Gym<span class="class-note">Walking through age 5, with a parent</span></span></li>
             <li><time class="class-time" datetime="12:00">12:00–2:00 PM</time><span class="class-name">E5 Movement Open Gym</span></li>
             <li><time class="class-time" datetime="16:30">4:30–5:30 PM</time><span class="class-name">NinFit Level 1<span class="class-note">Ages 5–8</span></span></li>
@@ -460,13 +524,13 @@ h1 {
             <li><time class="class-time" datetime="17:30">5:30–6:30 PM</time><span class="class-name">Youth Aerial Silks — Beginner</span></li>
             <li><time class="class-time" datetime="17:30">5:30–6:30 PM</time><span class="class-name">Youth Martial Arts<span class="class-note">Ages 8–12</span></span></li>
             <li><time class="class-time" datetime="18:30">6:30–7:30 PM</time><span class="class-name">Open Gym</span></li>
-            <li><time class="class-time" datetime="18:30">6:30–8:00 PM</time><span class="class-name">E5 Movement — Adult Martial Arts</span></li>
-            <li><time class="class-time" datetime="19:30">7:30–9:00 PM</time><span class="class-name">Adult Open Gym</span></li>
+            <li><time class="class-time" datetime="19:00">7:00–8:30 PM</time><span class="class-name">E5 Movement — Adult Martial Arts</span></li>
+            <li><time class="class-time" datetime="19:30">7:30–9:00 PM</time><span class="class-name">Adult Open Gym<span class="class-note">Included in E5 Movement pilot</span></span></li>
           </ul>
         </section>
         <section class="day-source" data-day="Thursday">
           <ul>
-            <li><time class="class-time" datetime="06:00">6:00–7:00 AM</time><span class="class-name">E5 Movement</span></li>
+            <li><time class="class-time" datetime="06:00">6:00–7:00 AM</time><span class="class-name">Coached E5 Movement</span></li>
             <li><time class="class-time" datetime="12:00">12:00–2:00 PM</time><span class="class-name">E5 Movement Open Gym</span></li>
             <li><time class="class-time" datetime="16:30">4:30–5:30 PM</time><span class="class-name">NinFit Level 1<span class="class-note">Ages 5–8</span></span></li>
             <li><time class="class-time" datetime="16:30">4:30–5:30 PM</time><span class="class-name">NinFit Level 1<span class="class-note">Ages 9–12</span></span></li>
@@ -475,11 +539,12 @@ h1 {
             <li><time class="class-time" datetime="17:30">5:30–7:30 PM</time><span class="class-name">Echo</span></li>
             <li><time class="class-time" datetime="17:30">5:30–7:00 PM</time><span class="class-name">NinFit Intermediate</span></li>
             <li><time class="class-time" datetime="17:30">5:30–6:30 PM</time><span class="class-name">Youth Martial Arts<span class="class-note">Ages 8–12</span></span></li>
-            <li><time class="class-time" datetime="18:30">6:30–8:00 PM</time><span class="class-name">E5 Movement — Adult Martial Arts</span></li>
+            <li><time class="class-time" datetime="19:00">7:00–8:30 PM</time><span class="class-name">E5 Movement — Adult Martial Arts</span></li>
           </ul>
         </section>
         <section class="day-source" data-day="Friday">
           <ul>
+            <li><time class="class-time" datetime="06:00">6:00–7:00 AM</time><span class="class-name">Coached E5 Movement</span></li>
             <li><time class="class-time" datetime="09:00">9:00–10:00 AM</time><span class="class-name">Mini Ninjas</span></li>
             <li><time class="class-time" datetime="10:00">10:00–11:30 AM</time><span class="class-name">Ninja Tot Open Gym<span class="class-note">Walking through age 5, with a parent</span></span></li>
             <li><time class="class-time" datetime="13:00">1:00–4:00 PM</time><span class="class-name">E5 Circus Fridays<span class="class-note">Select Fridays</span></span></li>
@@ -762,9 +827,10 @@ h1 {
     renderCalendar('daytime-calendar', true);
     renderCalendar('evening-calendar', false);
     selectDayFromHash();
-    if (!tabButtons.some(function (button) { return button.getAttribute('aria-selected') === 'true'; })) {
-      selectDay(0, false);
-    }
+    var selectedDayIndex = tabButtons.findIndex(function (button) {
+      return button.getAttribute('aria-selected') === 'true';
+    });
+    selectDay(selectedDayIndex >= 0 ? selectedDayIndex : 0, false);
     window.addEventListener('hashchange', selectDayFromHash);
 
     tabButtons.forEach(function (button, index) {
