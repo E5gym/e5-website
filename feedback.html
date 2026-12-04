@@ -508,20 +508,15 @@ html, body {
             No
           </label>
         </div>
-        <p class="followup-hint">If you would like us to follow up, please include an email or phone number.</p>
+        <p class="followup-hint">If you would like us to follow up, please include your email address.</p>
 
         <div class="contact-fields" id="contact-fields">
           <p class="contact-fields-note">
-            <strong>We will reach out using the details you provide below.</strong>
-            Leave whichever you prefer: email, phone, or both.
+            <strong>We will follow up by email.</strong>
           </p>
           <div class="field-group">
-            <label for="email">Email (optional)</label>
+            <label for="email">Email (required for follow-up)</label>
             <input type="email" id="email" name="email" autocomplete="email" placeholder="you@example.com">
-          </div>
-          <div class="field-group" style="margin-bottom:0;">
-            <label for="phone">Phone (optional)</label>
-            <input type="tel" id="phone" name="phone" autocomplete="tel" placeholder="719-555-0100">
           </div>
         </div>
       </div>
@@ -554,6 +549,7 @@ html, body {
 <script>
   document.querySelectorAll('input[name="follow_up_requested"]').forEach(function(radio) {
     radio.addEventListener('change', function() {
+      document.getElementById('email').required = this.value === 'Yes';
       document.getElementById('contact-fields').style.display =
         this.value === 'Yes' ? 'block' : 'none';
     });
