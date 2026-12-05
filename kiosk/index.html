@@ -1089,41 +1089,21 @@ button { font: inherit; }
 
 .start-card { min-height: 208px; }
 
-.qr-card {
+.portal-card {
   border-radius: 16px;
   background:
     radial-gradient(circle at 88% 18%, rgba(255,255,255,0.18), transparent 28%),
     linear-gradient(135deg, var(--red), var(--red-dark));
   color: var(--white);
   padding: 34px;
-  min-height: 428px;
+  min-height: 260px;
   display: flex;
   flex-direction: column;
   justify-content: center;
   box-shadow: 0 16px 40px rgba(204,31,31,0.2);
 }
 
-.qr-box {
-  width: 160px;
-  height: 160px;
-  border-radius: 14px;
-  background: rgba(255,255,255,0.16);
-  border: 2px dashed rgba(255,255,255,0.7);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 22px;
-  color: rgba(255,255,255,0.88);
-  font-family: 'Montserrat', sans-serif;
-  font-size: 13px;
-  font-weight: 900;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  text-align: center;
-  line-height: 1.3;
-}
-
-.qr-card h3 {
+.portal-card h3 {
   font-family: 'Montserrat', sans-serif;
   font-size: 34px;
   font-weight: 900;
@@ -1132,10 +1112,30 @@ button { font: inherit; }
   margin-bottom: 12px;
 }
 
-.qr-card p {
+.portal-card p {
   font-size: 20px;
   line-height: 1.45;
   color: rgba(255,255,255,0.84);
+}
+
+.portal-card .portal-link {
+  align-self: flex-start;
+  background: #fff;
+  border-radius: 8px;
+  color: var(--red-dark);
+  font-family: 'Montserrat', sans-serif;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  margin-top: 12px;
+  padding: 14px 18px;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.portal-card .portal-link:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 4px;
 }
 
 .bottombar {
@@ -1682,8 +1682,8 @@ button { font: inherit; }
             <article class="start-card" style="--accent:#CC1F1F;">
               <div class="start-bar"></div>
               <div class="start-body">
-                <h3 class="start-name">Scan to book a trial</h3>
-                <p class="start-copy">Use the QR code to visit the site and choose a class time.</p>
+                <h3 class="start-name">Book a trial</h3>
+                <p class="start-copy">Open the student portal to explore classes and choose a time.</p>
               </div>
             </article>
             <article class="start-card" style="--accent:#C4922A;">
@@ -1708,10 +1708,10 @@ button { font: inherit; }
               </div>
             </article>
           </div>
-          <aside class="qr-card">
-            <div class="qr-box">QR image placeholder</div>
-            <h3>Book a trial</h3>
-            <p>Replace this placeholder with a real QR image when ready. For now, visit elementalfive.com or ask the front desk.</p>
+          <aside class="portal-card">
+            <h3>Ready to move?</h3>
+            <p>Explore classes and manage enrollment through the Elemental 5 student portal.</p>
+            <a class="portal-link" href="https://portal.iclasspro.com/elemental5/dashboard" target="_blank" rel="noopener">Open Student Portal</a>
           </aside>
         </div>
       </div>
