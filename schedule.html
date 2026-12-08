@@ -146,7 +146,7 @@ h1 {
 .adult-martial-membership h4 { margin: 0 0 8px; font: 800 13px/1.4 'Montserrat', sans-serif; text-transform: uppercase; }
 .adult-martial-membership p { margin: 6px 0; font-size: 13px; line-height: 1.55; }
 .adult-martial-membership a { color: #225D3A; font-weight: 800; text-underline-offset: 3px; }
-.discounts-grid { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 14px; margin-top: 24px; }
+.discounts-grid { display: grid; grid-template-columns: 1fr; gap: 14px; margin-top: 24px; }
 .discount-card { min-width: 0; padding: 18px; border-radius: 4px; background: rgba(255,255,255,.62); box-shadow: 0 12px 30px rgba(20,28,24,.06); }
 .discount-card h3 { margin-bottom: 10px; font-size: 13px; }
 .discount-table { width: 100%; border-collapse: collapse; table-layout: fixed; text-align: left; }
@@ -419,29 +419,20 @@ h1 {
     </div>
     <div class="discounts-grid" aria-label="Class tuition discounts">
       <article class="discount-card">
-        <h3>Multiple classes — same student</h3>
+        <h3>Family Enrollment Discounts</h3>
+        <p>Family discounts apply to students in the same household, including parents and children, even when enrolled in different programs.</p>
         <table class="discount-table">
-          <thead><tr><th scope="col">Class</th><th scope="col">Discount</th></tr></thead>
+          <thead><tr><th scope="col">Student</th><th scope="col">First enrollment</th><th scope="col">Second enrollment</th><th scope="col">Third enrollment</th></tr></thead>
           <tbody>
-            <tr><td>First class</td><td>Full tuition</td></tr>
-            <tr><td>Second class</td><td>25% off</td></tr>
-            <tr><td>Third class</td><td>50% off</td></tr>
-          </tbody>
-        </table>
-      </article>
-      <article class="discount-card">
-        <h3>Sibling discounts</h3>
-        <table class="discount-table">
-          <thead><tr><th scope="col">Child</th><th scope="col">First class</th><th scope="col">Second class</th><th scope="col">Third class</th></tr></thead>
-          <tbody>
-            <tr><td>Second child</td><td>10% off</td><td>50% off</td><td>75% off</td></tr>
-            <tr><td>Third child</td><td>15% off</td><td>75% off</td><td>Free</td></tr>
-            <tr><th scope="row" colspan="4">4th child: Free.</th></tr>
+            <tr><th scope="row">First student</th><td>Full tuition</td><td>25% off</td><td>50% off</td></tr>
+            <tr><th scope="row">Second student</th><td>10% off</td><td>50% off</td><td>75% off</td></tr>
+            <tr><th scope="row">Third student</th><td>15% off</td><td>75% off</td><td>Free</td></tr>
+            <tr><th scope="row">Fourth student</th><td>Free</td><td>Free</td><td>Free</td></tr>
           </tbody>
         </table>
       </article>
     </div>
-    <p class="discount-policy">Discounts listed apply to class tuition.</p>
+    <p class="discount-policy">Each discount is calculated using the tuition price of the applicable program.</p>
     <p class="tuition-policy-note">There is no annual membership fee. Monthly youth class tuition and other program charges are listed separately.</p>
   </section>
 
