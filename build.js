@@ -97,6 +97,63 @@ function renderLaunchTemplate(src, sourceName) {
   return rendered;
 }
 
+function renderWeeklySchedule(src, sourceName) {
+  const marker = '<!-- weekly-schedule -->';
+  const markerCount = src.split(marker).length - 1;
+  if (markerCount === 0) return src;
+  if (markerCount !== 1) {
+    throw new Error(`${sourceName} must contain exactly one ${marker} marker.`);
+  }
+
+  const schedulePath = path.join(ROOT, 'weekly-schedule.json');
+  const schedule = JSON.parse(fs.readFileSync(schedulePath, 'utf8'));
+  const days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+  if (JSON.stringify(schedule.days) !== JSON.stringify(days)) {
+    throw new Error('weekly-schedule.json must define Monday through Sunday in order.');
+  }
+  if (!Array.isArray(schedule.classes) || schedule.classes.length !== 21) {
+    throw new Error('weekly-schedule.json must define exactly 21 schedule rows.');
+  }
+
+  const rows = schedule.classes.map((item, index) => {
+    if (!item.name || !item.duration || !item.category || !Array.isArray(item.times) || item.times.length !== days.length) {
+      throw new Error(`weekly-schedule.json class at row ${index + 1} must include a name, duration, category, and seven day values.`);
+    }
+
+    const name = item.url
+      ? `<a href="${escapeHtml(item.url)}">${escapeHtml(item.name)}</a>`
+      : escapeHtml(item.name);
+    const times = item.times.map(value => (
+      value
+        ? `<td class="schedule-time">${escapeHtml(value)}</td>`
+        : '<td class="schedule-time schedule-time--empty"><span class="visually-hidden">No class</span></td>'
+    )).join('');
+
+    return `          <tr class="schedule-row schedule-row--${escapeHtml(item.category)}">
+            <th scope="row" class="schedule-class">${name}</th>
+            <td class="schedule-duration">${escapeHtml(item.duration)}</td>
+            ${times}
+          </tr>`;
+  }).join('\n');
+
+  const table = `<!-- Generated from weekly-schedule.json by build.js. -->
+        <table class="weekly-schedule-table">
+          <caption class="visually-hidden">Elemental 5 weekly schedule effective ${escapeHtml(schedule.effectiveDate)}. Times are Mountain Time.</caption>
+          <thead>
+            <tr>
+              <th scope="col" class="schedule-class">Class</th>
+              <th scope="col" class="schedule-duration">Duration</th>
+              ${days.map(day => `<th scope="col">${day}</th>`).join('')}
+            </tr>
+          </thead>
+          <tbody>
+${rows}
+          </tbody>
+        </table>`;
+
+  return src.replace(marker, table);
+}
+
 const navContent = renderLaunchTemplate(
   fs.readFileSync(path.join(PARTIALS, 'nav.html'), 'utf8'),
   'Partials/nav.html'
@@ -186,6 +243,7 @@ for (const entry of entries) {
     console.log(`footer  ${entry.name}`);
   }
 
+  src = renderWeeklySchedule(src, entry.name);
   src = renderLaunchTemplate(src, entry.name);
 
   if (!hadNavFetch && !hadFooterFetch) {

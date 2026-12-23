@@ -1,0 +1,162 @@
+{
+  "effectiveDate": "January 4, 2027",
+  "timeZone": "Mountain Time",
+  "days": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+  "classes": [
+    {
+      "name": "Ninja Tot Unlimited Open Gym",
+      "duration": "1½–2 hr",
+      "category": "open",
+      "url": "/mini-ninjas#ninja-tot-open-gym",
+      "times": ["9–11 AM", "", "9–11 AM", "", "10–11:30 AM", "", ""]
+    },
+    {
+      "name": "Mini Ninja (ages 3–5)",
+      "duration": "1 hr",
+      "category": "youth",
+      "url": "/mini-ninjas",
+      "times": ["4:30 PM", "", "4:30 PM", "4:30 PM", "", "9 AM", ""]
+    },
+    {
+      "name": "NinFit Beginner (ages 5–8)",
+      "duration": "1 hr",
+      "category": "youth",
+      "url": "/ninfit.html",
+      "times": ["4:30 PM", "4:30 PM", "4:30 PM", "4:30 PM", "", "", ""]
+    },
+    {
+      "name": "NinFit Beginner (ages 9–12)",
+      "duration": "1 hr",
+      "category": "youth",
+      "url": "/ninfit.html",
+      "times": ["4:30 PM", "4:30 PM", "4:30 PM", "4:30 PM", "", "", ""]
+    },
+    {
+      "name": "NinFit Beginner (ages 13+)",
+      "duration": "1 hr",
+      "category": "youth",
+      "url": "/ninfit.html",
+      "times": ["", "5:30 PM", "", "", "", "", ""]
+    },
+    {
+      "name": "NinFit Intermediate",
+      "duration": "1½ hr",
+      "category": "youth",
+      "url": "/ninfit.html",
+      "times": ["", "5:30 PM", "", "5:30 PM", "", "", ""]
+    },
+    {
+      "name": "Tx3 (ages 5–12)",
+      "duration": "1 hr",
+      "category": "youth",
+      "url": "/tx3-page.html",
+      "times": ["5:30 PM", "", "5:30 PM", "", "", "", ""]
+    },
+    {
+      "name": "Beginner Silks (ages 8–12)",
+      "duration": "1 hr",
+      "category": "aerial",
+      "url": "/aerial-silks-page.html",
+      "times": ["", "4:30 PM", "5:30 PM", "", "", "", ""]
+    },
+    {
+      "name": "Intermediate Silks",
+      "duration": "1 hr",
+      "category": "aerial",
+      "url": "/aerial-silks-page.html",
+      "times": ["5:30 PM", "", "", "", "", "", ""]
+    },
+    {
+      "name": "Advanced Aerial Silks & Conditioning",
+      "duration": "1 hr",
+      "category": "aerial",
+      "url": "/aerial-silks-page.html",
+      "times": ["6:30 PM", "", "", "", "", "", ""]
+    },
+    {
+      "name": "Intermediate Aerial Hoops",
+      "duration": "1 hr",
+      "category": "aerial",
+      "url": "/aerial-silks-page.html",
+      "times": ["7:30 PM", "", "", "", "", "", ""]
+    },
+    {
+      "name": "Intermediate Aerial Straps",
+      "duration": "1 hr",
+      "category": "aerial",
+      "url": "/aerial-silks-page.html",
+      "times": ["", "7:30 PM", "", "", "", "", ""]
+    },
+    {
+      "name": "Teen/Adult Silks",
+      "duration": "1 hr",
+      "category": "aerial",
+      "url": "/aerial-silks-page.html",
+      "times": ["8:30 PM", "", "", "", "", "", ""]
+    },
+    {
+      "name": "EMA (ages 5–7)",
+      "duration": "45 min",
+      "category": "martial",
+      "url": "/elemental-martial-arts.html",
+      "times": ["4:30 PM", "4:30 PM", "4:30 PM", "4:30 PM", "", "", ""]
+    },
+    {
+      "name": "EMA (ages 8–12)",
+      "duration": "1 hr",
+      "category": "martial",
+      "url": "/elemental-martial-arts.html",
+      "times": ["5:30 PM", "5:30 PM", "5:30 PM", "5:30 PM", "", "", ""]
+    },
+    {
+      "name": "EMA (teens/adults)",
+      "duration": "1½ hr",
+      "category": "martial",
+      "url": "/elemental-martial-arts.html",
+      "times": ["7 PM", "7 PM", "7 PM", "7 PM", "", "", ""]
+    },
+    {
+      "name": "E5 Echo (Invitation Only)",
+      "duration": "2 hr",
+      "category": "performance",
+      "url": "/echo-performance-troupe.html",
+      "times": ["5:30 PM", "5:30 PM", "5:30 PM", "5:30 PM", "", "", ""]
+    },
+    {
+      "name": "Unlimited Open Gym",
+      "duration": "1–2 hr",
+      "category": "open",
+      "url": "#open-gym",
+      "times": ["6:30–7:30 PM", "6:30–7:30 PM", "5:30–7 PM", "5:30–7:30 PM", "", "", ""]
+    },
+    {
+      "name": "Teen/Adult Open Gym",
+      "duration": "1½ hr",
+      "category": "open",
+      "url": "#open-gym",
+      "times": ["", "", "7:30–9 PM", "", "", "", ""]
+    },
+    {
+      "name": "E5 Movement Adult Program",
+      "duration": "Varies",
+      "category": "adult",
+      "url": "#adult-training",
+      "times": [
+        "6–7 AM; 12–2 PM; 7–8:30 PM; 8:30–9:30 PM",
+        "6–7 AM; 12–2 PM; 7–8:30 PM",
+        "6–7 AM; 12–2 PM; 7–9 PM",
+        "6–7 AM; 12–2 PM; 7–8:30 PM",
+        "6–8 AM",
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "Birthday Parties/Special Events",
+      "duration": "Varies",
+      "category": "events",
+      "url": "/parties-community-events.html",
+      "times": ["", "", "", "", "", "10 AM; 12:30 PM; 3 PM", ""]
+    }
+  ]
+}
