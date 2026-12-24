@@ -323,6 +323,47 @@ img { display: block; max-width: 100%; }
   margin-bottom: clamp(34px, 5vw, 58px);
 }
 .class-grid { display: grid; gap: 16px; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.adult-pilot-feature {
+  align-items: center;
+  background: var(--ink);
+  border: 1px solid rgba(241, 238, 229, 0.16);
+  border-radius: 12px;
+  color: var(--paper);
+  display: grid;
+  gap: 18px 28px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  margin-top: 24px;
+  padding: clamp(24px, 4vw, 40px);
+}
+.adult-pilot-feature .section-kicker { color: #FFE0A6; margin-bottom: 10px; }
+.adult-pilot-feature h3 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(22px, 3vw, 32px);
+  font-weight: 900;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+.adult-pilot-feature p:not(.section-kicker) {
+  color: rgba(241, 238, 229, 0.78);
+  font-size: 14px;
+  line-height: 1.65;
+  margin-top: 8px;
+}
+.adult-pilot-feature .pilot-dates {
+  color: var(--paper);
+  font-family: 'Montserrat', sans-serif;
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.6;
+  text-align: right;
+}
+.adult-pilot-feature .pilot-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  grid-column: 1 / -1;
+}
+.adult-pilot-feature .pilot-actions .btn { flex: 1 1 220px; }
 .class-card {
   background: rgba(255, 255, 255, 0.5);
   border: 1px solid var(--line);
@@ -780,6 +821,9 @@ img { display: block; max-width: 100%; }
   .hero h1 { font-size: clamp(42px, 12vw, 64px); }
   .btn { width: 100%; }
   .class-card { min-height: auto; }
+  .adult-pilot-feature { grid-template-columns: minmax(0, 1fr); }
+  .adult-pilot-feature .pilot-dates { text-align: left; }
+  .adult-pilot-feature .pilot-actions { display: grid; grid-template-columns: minmax(0, 1fr); }
   .facility-copy { min-height: auto; }
   .grand-opening-inner { grid-template-columns: 1fr; }
   .hero-video-frame { display: none; }
@@ -822,7 +866,7 @@ img { display: block; max-width: 100%; }
         <img class="hero-logo" src="E5_ElementalAthlete_White.png" alt="Elemental 5">
         <p class="hero-kicker">Movement arts center &middot; Salida, Colorado</p>
         <h1 id="hero-title">Be a force of nature.</h1>
-        <p class="hero-subhead">Acrobatics, parkour, martial arts, and circus arts taught with discipline, creativity, and character. E5 helps kids and families build capable bodies, clear minds, and the confidence to move with purpose.</p>
+        <p class="hero-subhead">Acrobatics, parkour, martial arts, and circus arts taught with discipline, creativity, and character. From first classes to advanced training, E5 helps athletes of every age build capable bodies, clear minds, and the confidence to move with purpose.</p>
         <div class="hero-actions">
           <!-- launch-if showJanuaryEnrollmentSections -->
           <a href="{{ launch.enrollmentCtaUrl }}" class="btn btn-primary">{{ launch.enrollmentCtaLabel }}</a>
@@ -833,7 +877,7 @@ img { display: block; max-width: 100%; }
       </div>
       <aside class="hero-panel" aria-label="Elemental 5 training highlights">
         <div class="hero-stat"><strong>5 paths</strong><span>Fitness, acrobatics, martial arts, circus, and character.</span></div>
-        <div class="hero-stat"><strong>Ages 3+</strong><span>First classes through teen and adult training.</span></div>
+        <div class="hero-stat"><strong>Ages 3+</strong><span>Training for kids, teens, and adults.</span></div>
         <div class="hero-stat"><strong>Jan 2027</strong><span>New facility expansion planned for the next evolution of E5.</span></div>
       </aside>
     </div>
@@ -908,7 +952,7 @@ img { display: block; max-width: 100%; }
           <p class="section-kicker">Find your class</p>
           <h2 id="classes-title" class="section-title">Start where you are. Train toward what you can become.</h2>
         </div>
-        <p class="section-copy">Most undecided families begin with NinFit because it builds strength, coordination, parkour, tumbling, and confidence. Aerial and martial arts remain clear entry points for students drawn to those disciplines.</p>
+        <p class="section-copy">From first classes to teen and adult training, Elemental 5 offers opportunities to build strength, coordination, confidence, and movement skills across disciplines.</p>
       </div>
 
       <div class="class-grid">
@@ -968,6 +1012,19 @@ img { display: block; max-width: 100%; }
           </div>
         </article>
       </div>
+      <aside class="adult-pilot-feature" aria-labelledby="adult-pilot-home-title">
+        <div>
+          <p class="section-kicker">Teens &amp; Adults · Current adult pilot</p>
+          <h3 id="adult-pilot-home-title">E5 Movement</h3>
+          <p>A six-week adult training pilot. Review current sessions, tuition, and enrollment details through the official schedule and Student Portal.</p>
+        </div>
+        <p class="pilot-dates">January 4–February 14, 2027<br>$250 · six weeks</p>
+        <div class="pilot-actions">
+          <a href="/schedule.html#adult-training" class="btn btn-outline-light">Pilot details &amp; schedule</a>
+          <a href="/schedule.html#tuition" class="btn btn-outline-light">Tuition</a>
+          <a href="https://portal.iclasspro.com/elemental5/dashboard" target="_blank" rel="noopener" class="btn btn-light">Customer Portal</a>
+        </div>
+      </aside>
     </div>
   </section>
 
@@ -1137,8 +1194,8 @@ img { display: block; max-width: 100%; }
   <section class="final-cta" aria-labelledby="final-cta-title">
     <div class="section-inner">
       <p class="section-kicker">Begin training</p>
-      <h2 id="final-cta-title">Find the class that fits your student.</h2>
-      <p>Explore the current program pathways, then use the schedule and Student Portal when you are ready to take the next step.</p>
+      <h2 id="final-cta-title">Find training that fits your goals.</h2>
+      <p>Explore current training opportunities for athletes of every age, then use the schedule and Student Portal when you are ready to take the next step.</p>
       <div class="cta-row">
         <!-- launch-if showJanuaryEnrollmentSections -->
         <a href="{{ launch.enrollmentCtaUrl }}" class="btn btn-primary">{{ launch.enrollmentCtaLabel }}</a>

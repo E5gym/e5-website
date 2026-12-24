@@ -11,12 +11,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Programs | Elemental 5 Movement Arts Center</title>
-<meta name="description" content="Explore Elemental 5 programs in Salida, Colorado: Mini Ninjas, NinFit, Tx3, aerial silks, martial arts, and movement training for teens and adults.">
+<meta name="description" content="Explore acrobatics, parkour, movement training, martial arts, aerial arts, and open gym opportunities for teens and adults at Elemental 5 in Salida, Colorado.">
 <link rel="canonical" href="https://www.elementalfive.com/programs.html">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.elementalfive.com/programs.html">
 <meta property="og:title" content="Programs | Elemental 5 Movement Arts Center">
-<meta property="og:description" content="Explore acrobatics, parkour, circus arts, and martial arts at Elemental 5 in Salida, Colorado.">
+<meta property="og:description" content="Explore acrobatics, parkour, movement training, martial arts, aerial arts, and open gym opportunities for teens and adults at Elemental 5.">
 <meta property="og:image" content="https://lh3.googleusercontent.com/d/1rDDLig9sQWATGE33wqH_zj7Kl698Hydy">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Programs | Elemental 5 Movement Arts Center">
@@ -106,6 +106,107 @@
     max-width: 720px;
   }
   .hero-copy strong { color: #F1EEE5; font-weight: 700; }
+  .training-opportunities {
+    background: #E8E2D6;
+    padding: clamp(44px, 6vw, 72px) clamp(20px, 5vw, 72px);
+  }
+  .training-opportunities-inner {
+    margin: 0 auto;
+    max-width: 1240px;
+  }
+  .training-opportunities h2,
+  .adult-pilot h2 {
+    color: #171B1A;
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(25px, 3vw, 36px);
+    font-weight: 900;
+    letter-spacing: -0.025em;
+    line-height: 1.08;
+    margin: 0;
+    text-transform: uppercase;
+  }
+  .opportunity-grid {
+    display: grid;
+    gap: 14px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-top: 24px;
+  }
+  .opportunity-card {
+    background: #F8F5ED;
+    border: 1px solid rgba(23, 27, 26, 0.1);
+    border-top: 4px solid #B78B60;
+    border-radius: 4px;
+    min-width: 0;
+    padding: 20px;
+  }
+  .opportunity-card h3 {
+    color: #171B1A;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 15px;
+    font-weight: 900;
+    letter-spacing: 0.025em;
+    margin: 0 0 8px;
+    text-transform: uppercase;
+  }
+  .opportunity-card p {
+    color: rgba(23, 27, 26, 0.72);
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 0;
+  }
+  .adult-pilot {
+    background: #171B1A;
+    border-radius: 5px;
+    color: #F1EEE5;
+    display: grid;
+    gap: 18px 28px;
+    grid-template-columns: minmax(0, 1fr) auto;
+    margin-top: 28px;
+    padding: clamp(22px, 3vw, 34px);
+  }
+  .adult-pilot .eyebrow {
+    color: #C29A70;
+    margin-bottom: 10px;
+  }
+  .adult-pilot h2 { color: #F1EEE5; }
+  .adult-pilot > div > p:last-child {
+    color: rgba(241, 238, 229, 0.76);
+    font-size: 14px;
+    line-height: 1.65;
+    margin: 10px 0 0;
+  }
+  .pilot-meta {
+    align-self: center;
+    color: #F1EEE5;
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(16px, 2vw, 20px);
+    font-weight: 800;
+    line-height: 1.5;
+    text-align: right;
+  }
+  .pilot-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    grid-column: 1 / -1;
+  }
+  .pilot-actions a {
+    align-items: center;
+    border: 1px solid rgba(241, 238, 229, 0.38);
+    border-radius: 3px;
+    color: #F1EEE5;
+    display: inline-flex;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px;
+    font-weight: 900;
+    justify-content: center;
+    letter-spacing: 0.08em;
+    min-height: 44px;
+    padding: 10px 14px;
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+  .pilot-actions a:hover { background: rgba(241, 238, 229, 0.1); }
   .directory {
     padding: clamp(48px, 6vw, 76px) clamp(20px, 5vw, 72px) clamp(72px, 8vw, 108px);
   }
@@ -411,11 +512,16 @@
     .directory-heading { align-items: flex-start; flex-direction: column; gap: 12px; }
     .directory-heading > p { max-width: 620px; }
     .program-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .opportunity-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .next-steps-inner { align-items: flex-start; flex-direction: column; }
   }
   @media (max-width: 600px) {
     .program-hero { padding-bottom: 68px; padding-top: 72px; }
     .program-grid { grid-template-columns: minmax(0, 1fr); }
+    .opportunity-grid { grid-template-columns: minmax(0, 1fr); }
+    .adult-pilot { grid-template-columns: minmax(0, 1fr); }
+    .pilot-meta { text-align: left; }
+    .pilot-actions { display: grid; grid-template-columns: minmax(0, 1fr); }
     .pathway-links { grid-template-columns: minmax(0, 1fr); }
     .card-body { padding: 20px; }
     .directory { padding-bottom: 72px; }
@@ -440,18 +546,60 @@ fetch('/Partials/nav.html').then(response => response.text()).then(html => { doc
   <section class="program-hero" aria-labelledby="page-title">
     <div class="hero-inner">
       <p class="eyebrow">Elemental 5 · Salida, Colorado</p>
-      <h1 id="page-title">Find your way to move.</h1>
-      <p class="hero-copy">Elemental 5 brings together <strong>acrobatics, parkour, circus arts, and martial arts</strong> through intentional training and character development. Find a starting point, build real skills, and keep growing.</p>
+      <h1 id="page-title">Movement Has No Age Limit.</h1>
+      <p class="hero-copy">Elemental 5 provides teens and adults with opportunities to develop strength, coordination, confidence and acrobatic skills. Whether you're new to movement training, returning to an athletic discipline or an experienced athlete looking to expand your capabilities, E5 offers an environment to explore and progress.</p>
+    </div>
+  </section>
+
+  <section class="training-opportunities" aria-labelledby="training-opportunities-title">
+    <div class="training-opportunities-inner">
+      <p class="eyebrow">Teens &amp; Adults</p>
+      <h2 id="training-opportunities-title">Training opportunities</h2>
+      <div class="opportunity-grid">
+        <article class="opportunity-card">
+          <h3>Acrobatics &amp; Parkour</h3>
+          <p>Tumbling, trampoline, tricking, parkour and dynamic movement.</p>
+        </article>
+        <article class="opportunity-card">
+          <h3>E5 Movement</h3>
+          <p>Functional strength, calisthenics, mobility and physical conditioning.</p>
+        </article>
+        <article class="opportunity-card">
+          <h3>Martial Arts</h3>
+          <p>Practical self-defense, technical development and physical confidence.</p>
+        </article>
+        <article class="opportunity-card">
+          <h3>Aerial Arts</h3>
+          <p>Silks, hoops and straps, subject to applicable prerequisites.</p>
+        </article>
+        <article class="opportunity-card">
+          <h3>Open Gym</h3>
+          <p>Opportunities for independent training and skill development.</p>
+        </article>
+      </div>
+      <aside class="adult-pilot" aria-labelledby="adult-pilot-title">
+        <div>
+          <p class="eyebrow">Current adult pilot</p>
+          <h2 id="adult-pilot-title">E5 Movement</h2>
+          <p>A six-week adult training pilot. See the official schedule for current session details and enrollment information.</p>
+        </div>
+        <p class="pilot-meta">January 4–February 14, 2027<br>$250 · six weeks</p>
+        <div class="pilot-actions">
+          <a href="/schedule.html#adult-training">Pilot details</a>
+          <a href="/schedule.html#tuition">Tuition &amp; schedule</a>
+          <a href="https://portal.iclasspro.com/elemental5/dashboard" target="_blank" rel="noopener">Customer portal</a>
+        </div>
+      </aside>
     </div>
   </section>
 
   <section class="directory" aria-labelledby="directory-title">
     <div class="directory-heading">
       <div>
-        <p class="eyebrow">Six paths. Room to grow.</p>
-        <h2 id="directory-title">Explore our programs</h2>
+        <p class="eyebrow">More ways to move</p>
+        <h2 id="directory-title">Explore all E5 programs</h2>
       </div>
-      <p>From playful first movement to focused skill work, every pathway is built around purposeful progress and a supportive coaching community.</p>
+      <p>Explore current training across ages and disciplines. The opportunities above are descriptive; check each current listing for availability and enrollment.</p>
     </div>
 
     <div class="program-grid">
@@ -523,13 +671,14 @@ fetch('/Partials/nav.html').then(response => response.text()).then(html => { doc
         <div class="card-body">
           <div class="card-meta"><span class="card-age">Teens &amp; Adults</span><span class="card-pathway">Strength · Acrobatics</span></div>
           <h2 id="teens-adults-title">Teens &amp; Adults</h2>
-          <p>Specialized movement training for older athletes, combining acrobatics, strength, and continued skill development.</p>
-          <a class="card-link" href="/contact.html" aria-label="Ask Elemental 5 about Teens and Adults movement training">Ask about this pathway</a>
+          <p>E5 Movement is a six-week adult training pilot, January 4–February 14, 2027 ($250). Teen &amp; Adult Martial Arts is a separate $120/month membership.</p>
+          <a class="card-link" href="/schedule.html#adult-training">E5 Movement details</a>
+          <a class="card-link" href="/elemental-martial-arts.html">Martial Arts details</a>
         </div>
       </article>
     </div>
 
-    <p class="availability-note"><strong>Looking for program details?</strong> Dedicated pages are available for Mini Ninjas, NinFit, Tx3, Aerial Silks, and Elemental Martial Arts. Contact us about additional Teens &amp; Adults movement training.</p>
+    <p class="availability-note"><strong>Check the schedule and iClassPro portal for current availability and enrollment.</strong></p>
   </section>
 
   <section class="more-pathways" aria-labelledby="more-pathways-title">
