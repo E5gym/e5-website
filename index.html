@@ -686,9 +686,19 @@ img { display: block; max-width: 100%; }
   color: rgba(241, 238, 229, 0.78);
   padding-top: 10px;
 }
-.facility-photos { display: grid; gap: 14px; grid-template-rows: 1.2fr 0.8fr; }
-.facility-photos img { height: 100%; min-height: 220px; object-fit: cover; width: 100%; }
-.facility-photos .photo-row { display: grid; gap: 14px; grid-template-columns: 1fr 1fr; }
+.facility-photos {
+  align-content: start;
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.facility-photos img {
+  background: var(--ink);
+  border-radius: 4px;
+  height: auto;
+  object-fit: contain;
+  width: 100%;
+}
 
 .proof-section { background: var(--paper-2); }
 .proof-grid { display: grid; gap: 14px; grid-template-columns: minmax(280px, 0.66fr) minmax(0, 1fr); }
@@ -816,8 +826,7 @@ img { display: block; max-width: 100%; }
   .class-grid,
   .elements-layout,
   .elements-grid,
-  .reviews-grid,
-  .facility-photos .photo-row { grid-template-columns: 1fr; }
+  .reviews-grid { grid-template-columns: 1fr; }
   .hero h1 { font-size: clamp(42px, 12vw, 64px); }
   .btn { width: 100%; }
   .class-card { min-height: auto; }
@@ -825,6 +834,7 @@ img { display: block; max-width: 100%; }
   .adult-pilot-feature .pilot-dates { text-align: left; }
   .adult-pilot-feature .pilot-actions { display: grid; grid-template-columns: minmax(0, 1fr); }
   .facility-copy { min-height: auto; }
+  .facility-photos { grid-template-columns: minmax(0, 1fr); }
   .grand-opening-inner { grid-template-columns: 1fr; }
   .hero-video-frame { display: none; }
 }
@@ -1121,11 +1131,11 @@ img { display: block; max-width: 100%; }
   <section class="section facility-section" aria-labelledby="facility-title">
     <div class="section-inner">
       <p class="section-kicker">New facility</p>
-      <h2 id="facility-title" class="section-title">The next home for Elemental 5 is projected to open {{ launch.openingDateDisplay }}.</h2>
+      <h2 id="facility-title" class="section-title">A new home for Elemental 5. Opening January 2027.</h2>
       <div class="facility-grid">
         <div class="facility-copy">
           <div>
-            <p>Elemental 5 is expanding into a new 6,000 sq ft facility directly behind the current location, with room for the complete E5 model: acrobatics, circus, martial arts, fitness, performance, and adult movement.</p>
+            <p>Elemental 5 enters a new chapter with a purpose-built, 6,000 sq ft training facility dedicated to acrobatics, parkour, circus arts, martial arts, fitness and movement development for all ages.</p>
             <h3>Built for the work ahead.</h3>
             <ul class="facility-list">
               <li>Competition-grade spring floor for tumbling and acrobatics.</li>
@@ -1135,12 +1145,9 @@ img { display: block; max-width: 100%; }
           </div>
           <a href="/new-gym.html" class="btn btn-light">See the facility</a>
         </div>
-        <div class="facility-photos" aria-label="Construction progress photos">
-          <img src="construction-progress-august-2026.jpg" alt="Construction progress for the Elemental 5 facility expansion">
-          <div class="photo-row">
-            <img src="construction-progress-august-2026-02.jpg" alt="Elemental 5 new facility construction progress">
-            <img src="construction-progress-august-2026-03.jpg" alt="Exterior construction progress for the new Elemental 5 facility">
-          </div>
+        <div class="facility-photos" aria-label="New Elemental 5 facility photos">
+          <img src="https://cdn.prod.website-files.com/67fdb9edc1258cf350f79d05/6b2d33cb20eb2dcca8744509_958207716_1826557801790297_4897967138558223163_n.jpg" alt="The Elemental 5 movement floor with trampoline, tumbling track, and training mats" fetchpriority="high" decoding="async">
+          <img src="https://cdn.prod.website-files.com/67fdb9edc1258cf350f79d05/6b2d33cbff4a15caa499a008_957154673_1668472691164866_236273745505338506_n.jpg" alt="Martial arts training space with mats, heavy bags, and an instructor" decoding="async">
         </div>
       </div>
     </div>
