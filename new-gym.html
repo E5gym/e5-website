@@ -18,11 +18,11 @@
   <meta property="og:url" content="https://www.elementalfive.com/new-gym.html">
   <meta property="og:title" content="The New Elemental 5 Movement Arts Center | Opening January 2027">
   <meta property="og:description" content="A first look at Elemental 5's new 6,000-square-foot Movement Arts Center in Salida, Colorado, opening January 2027.">
-  <meta property="og:image" content="https://cdn.prod.website-files.com/67fdb9edc1258cf350f79d05/6b1ec111fb1cb1ae12827f45_87fe590b-d1b9-4730-b780-66044744970d.jpg">
+  <meta property="og:image" content="https://cdn.prod.website-files.com/67fdb9edc1258cf350f79d05/6b2d33cb20eb2dcca8744509_958207716_1826557801790297_4897967138558223163_n.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="The New Elemental 5 Movement Arts Center | Opening January 2027">
   <meta name="twitter:description" content="A first look at Elemental 5's new 6,000-square-foot Movement Arts Center in Salida, Colorado, opening January 2027.">
-  <meta name="twitter:image" content="https://cdn.prod.website-files.com/67fdb9edc1258cf350f79d05/6b1ec111fb1cb1ae12827f45_87fe590b-d1b9-4730-b780-66044744970d.jpg">
+  <meta name="twitter:image" content="https://cdn.prod.website-files.com/67fdb9edc1258cf350f79d05/6b2d33cb20eb2dcca8744509_958207716_1826557801790297_4897967138558223163_n.jpg">
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&family=Nunito+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { box-sizing: border-box; }
@@ -189,48 +189,36 @@
     .facility-heading .section-intro { max-width: 430px; margin: 0; font-size: 14px; }
     .gallery {
       display: grid;
-      grid-template-columns: 1.35fr 1fr 1fr;
-      grid-template-rows: 220px 220px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 12px;
     }
     .gallery-link {
+      display: flex;
+      flex-direction: column;
       position: relative;
       min-width: 0;
-      overflow: hidden;
       border: 1px solid rgba(240, 192, 96, .14);
       border-radius: 5px;
       background: var(--char);
       text-decoration: none;
       isolation: isolate;
     }
-    .gallery-link:first-child { grid-row: span 2; }
     .gallery-link img {
       width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform .35s ease;
+      height: auto;
+      object-fit: contain;
     }
-    .gallery-link:hover img { transform: scale(1.035); }
     .gallery-caption {
-      position: absolute;
-      right: 0;
-      bottom: 0;
-      left: 0;
-      padding: 38px 14px 12px;
-      background: linear-gradient(transparent, rgba(14, 8, 4, .9));
+      display: block;
+      padding: 14px 14px 4px;
       color: var(--white);
       font: 700 11px/1.4 'Montserrat', sans-serif;
       letter-spacing: .04em;
     }
     .gallery-hint {
-      position: absolute;
-      top: 10px;
-      right: 10px;
-      padding: 6px 9px;
-      border: 1px solid rgba(255,255,255,.4);
-      border-radius: 3px;
-      background: rgba(14,8,4,.68);
-      color: var(--white);
+      align-self: flex-start;
+      margin: 0 14px 14px;
+      color: var(--ember);
       font: 700 9px/1.2 'Montserrat', sans-serif;
       letter-spacing: .09em;
       text-transform: uppercase;
@@ -321,7 +309,7 @@
     .founding-heading-copy .section-intro { margin-bottom: 0; }
     .wall-feature {
       display: grid;
-      grid-template-columns: 1fr minmax(220px, .68fr);
+      grid-template-columns: 1fr;
       align-items: center;
       gap: 22px;
       margin: 0 0 24px;
@@ -338,14 +326,6 @@
     }
     .wall-feature-copy p { margin: 0; color: var(--body); font-size: 13px; line-height: 1.65; }
     .wall-feature-copy .permanence { margin-top: 8px; color: var(--fog); font-size: 11px; }
-    .wall-feature img {
-      width: 100%;
-      max-height: 210px;
-      aspect-ratio: 16 / 8;
-      border-radius: 3px;
-      object-fit: cover;
-      object-position: center 43%;
-    }
     .tab-list {
       display: flex;
       gap: 8px;
@@ -429,37 +409,9 @@
       text-underline-offset: 3px;
     }
 
-    .gallery-dialog {
-      width: min(1100px, calc(100% - 32px));
-      max-width: none;
-      max-height: calc(100% - 32px);
-      padding: 12px;
-      border: 1px solid var(--gold);
-      border-radius: 6px;
-      background: #100a06;
-      color: var(--cream);
-    }
-    .gallery-dialog::backdrop { background: rgba(0, 0, 0, .88); }
-    .dialog-bar { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 2px 2px 10px; }
-    .dialog-bar p { margin: 0; color: var(--fog); font-size: 12px; }
-    .dialog-close {
-      width: 38px;
-      height: 38px;
-      border: 1px solid var(--line);
-      border-radius: 50%;
-      background: transparent;
-      color: var(--white);
-      cursor: pointer;
-      font-size: 21px;
-      line-height: 1;
-    }
-    .gallery-dialog img { width: 100%; max-height: calc(100vh - 100px); object-fit: contain; }
-
     @media (max-width: 900px) {
       .hero-inner { grid-template-columns: 1fr; gap: 24px; }
       .hero-note { max-width: 480px; min-height: 70px; padding: 0 0 0 18px; }
-      .gallery { grid-template-columns: 1.2fr 1fr; grid-template-rows: 210px 180px 180px; }
-      .gallery-link:first-child { grid-row: span 2; }
       .features { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .community-grid { grid-template-columns: 1fr; }
       .fund-card { max-width: none; }
@@ -473,10 +425,9 @@
       .facility-section { padding: 18px 0 52px; }
       .facility-heading, .founding-heading { align-items: flex-start; flex-direction: column; gap: 10px; }
       .facility-heading .section-intro { max-width: none; }
-      .gallery { grid-template-columns: 1fr 1fr; grid-template-rows: 235px 135px 135px; gap: 8px; }
-      .gallery-link:first-child { grid-column: 1 / -1; grid-row: auto; }
-      .gallery-caption { padding: 30px 9px 9px; font-size: 9px; }
-      .gallery-hint { top: 7px; right: 7px; padding: 5px 6px; font-size: 8px; }
+      .gallery { grid-template-columns: 1fr; gap: 8px; }
+      .gallery-caption { padding: 12px 12px 4px; font-size: 10px; }
+      .gallery-hint { margin: 0 12px 12px; font-size: 8px; }
       .features { gap: 1px; margin-top: 10px; }
       .feature { min-height: 58px; gap: 7px; padding: 9px; font-size: 11px; }
       .community { padding: 48px 0; }
@@ -484,9 +435,8 @@
       .fund-topline { align-items: flex-start; flex-direction: column; gap: 5px; }
       .fund-detail { flex-direction: column; gap: 3px; }
       .founding { padding: 54px 0 62px; }
-      .wall-feature { grid-template-columns: 1fr; gap: 12px; padding: 10px; }
+      .wall-feature { gap: 12px; padding: 10px; }
       .wall-feature-copy { padding: 8px; }
-      .wall-feature img { max-height: none; aspect-ratio: 16 / 9; }
       .tab-list { gap: 4px; }
       .tab { padding-inline: 8px; font-size: 10px; }
       .panel-heading { align-items: flex-start; flex-direction: column; gap: 6px; }
@@ -542,29 +492,14 @@
         <p class="section-intro">Explore the spaces and equipment taking shape ahead of our January 2027 opening. Select any photo to expand it.</p>
       </div>
       <div class="gallery" aria-label="Facility photo gallery">
-        <a class="gallery-link" href="https://cdn.prod.website-files.com/67fdb9edc1258cf350f79d05/6b1ec111fb1cb1ae12827f45_87fe590b-d1b9-4730-b780-66044744970d.jpg" target="_blank" rel="noopener" data-gallery-image data-caption="The dedicated martial arts dojo, with training mats and bags." aria-haspopup="dialog">
-          <img src="https://cdn.prod.website-files.com/67fdb9edc1258cf350f79d05/6b1ec111fb1cb1ae12827f45_87fe590b-d1b9-4730-b780-66044744970d.jpg" alt="The new martial arts dojo with training mats, heavy bags, and rigging." fetchpriority="high" decoding="async">
-          <span class="gallery-caption">Dedicated martial arts dojo</span>
-          <span class="gallery-hint" aria-hidden="true">View full size</span>
-        </a>
-        <a class="gallery-link" href="https://cdn.prod.website-files.com/67fdb9edc1258cf350f79d05/6b1ec11117ffa423d491ec88_3bd97bf3-a221-48ca-b5f2-edd949375962.jpg" target="_blank" rel="noopener" data-gallery-image data-caption="A look across the new movement arts center." aria-haspopup="dialog">
-          <img src="https://cdn.prod.website-files.com/67fdb9edc1258cf350f79d05/6b1ec11117ffa423d491ec88_3bd97bf3-a221-48ca-b5f2-edd949375962.jpg" alt="Wide view inside the new Movement Arts Center, with the Elemental 5 mural and training areas." loading="lazy" decoding="async">
+        <a class="gallery-link" href="https://cdn.prod.website-files.com/67fdb9edc1258cf350f79d05/6b2d33cb20eb2dcca8744509_958207716_1826557801790297_4897967138558223163_n.jpg" target="_blank" rel="noopener">
+          <img src="https://cdn.prod.website-files.com/67fdb9edc1258cf350f79d05/6b2d33cb20eb2dcca8744509_958207716_1826557801790297_4897967138558223163_n.jpg" alt="The Elemental 5 movement floor with trampoline, tumbling track, and training mats." fetchpriority="high" decoding="async">
           <span class="gallery-caption">A new home for movement</span>
           <span class="gallery-hint" aria-hidden="true">View full size</span>
         </a>
-        <a class="gallery-link" href="https://cdn.prod.website-files.com/67fdb9edc1258cf350f79d05/6b1ec1119b72f5b741b11101_c1501485-37fc-44c6-a171-23ce064606cf.jpg" target="_blank" rel="noopener" data-gallery-image data-caption="The open training floor and dedicated movement zones." aria-haspopup="dialog">
-          <img src="https://cdn.prod.website-files.com/67fdb9edc1258cf350f79d05/6b1ec1119b72f5b741b11101_c1501485-37fc-44c6-a171-23ce064606cf.jpg" alt="Elevated wide view of the new training floor, rigging, and movement zones." loading="lazy" decoding="async">
-          <span class="gallery-caption">Room to move and grow</span>
-          <span class="gallery-hint" aria-hidden="true">View full size</span>
-        </a>
-        <a class="gallery-link" href="https://cdn.prod.website-files.com/67fdb9edc1258cf350f79d05/6b1ec111f36bd28ee26fc406_d969aa3a-b6c2-4d99-9679-ff98d7688643.jpg" target="_blank" rel="noopener" data-gallery-image data-caption="The trampoline zone and aerial infrastructure." aria-haspopup="dialog">
-          <img src="https://cdn.prod.website-files.com/67fdb9edc1258cf350f79d05/6b1ec111f36bd28ee26fc406_d969aa3a-b6c2-4d99-9679-ff98d7688643.jpg" alt="The trampoline area below the new center's high ceiling and aerial rigging." loading="lazy" decoding="async">
-          <span class="gallery-caption">Trampoline and aerial zone</span>
-          <span class="gallery-hint" aria-hidden="true">View full size</span>
-        </a>
-        <a class="gallery-link" href="https://cdn.prod.website-files.com/67fdb9edc1258cf350f79d05/6b1ec111fec7f0f177e2e182_683fbdc5-83a8-4994-8a19-155ffb91e229.jpg" target="_blank" rel="noopener" data-gallery-image data-caption="The shared training floor, mural, and equipment zones." aria-haspopup="dialog">
-          <img src="https://cdn.prod.website-files.com/67fdb9edc1258cf350f79d05/6b1ec111fec7f0f177e2e182_683fbdc5-83a8-4994-8a19-155ffb91e229.jpg" alt="Interior view across the new facility with its Elemental 5 mural, spring floor, and training equipment." loading="lazy" decoding="async">
-          <span class="gallery-caption">A center built for many disciplines</span>
+        <a class="gallery-link" href="https://cdn.prod.website-files.com/67fdb9edc1258cf350f79d05/6b2d33cbff4a15caa499a008_957154673_1668472691164866_236273745505338506_n.jpg" target="_blank" rel="noopener">
+          <img src="https://cdn.prod.website-files.com/67fdb9edc1258cf350f79d05/6b2d33cbff4a15caa499a008_957154673_1668472691164866_236273745505338506_n.jpg" alt="Martial arts training space with mats, heavy bags, and an instructor." decoding="async">
+          <span class="gallery-caption">Dedicated martial arts dojo</span>
           <span class="gallery-hint" aria-hidden="true">View full size</span>
         </a>
       </div>
@@ -621,7 +556,6 @@
           <p>Family and business Founders are recognized through permanent displays, custom placards, business signage, and other visible placements throughout the facility.</p>
           <p class="permanence">Permanent recognition means placement on the original Founding Wall or designated founding display for the life of this facility.</p>
         </div>
-        <img src="https://cdn.prod.website-files.com/67fdb9edc1258cf350f79d05/6a4561ffb07f8f6a5d00ae37_ChatGPT%20Image%20Jul%201%2C%202026%2C%2012_41_36%20PM.png" alt="Concept rendering of the Founding Wall recognizing Elemental 5's founding supporters." loading="lazy" decoding="async">
       </div>
 
       <div class="tab-list" role="tablist" aria-label="Founding Supporter pathways">
@@ -757,14 +691,6 @@
     </section>
   </main>
 
-  <dialog class="gallery-dialog" aria-label="Expanded facility photo">
-    <div class="dialog-bar">
-      <p></p>
-      <button class="dialog-close" type="button" aria-label="Close expanded photo">&times;</button>
-    </div>
-    <img alt="">
-  </dialog>
-
   <div id="site-footer"></div>
   <script>
     fetch('/Partials/footer.html')
@@ -785,24 +711,6 @@
       });
   </script>
   <script>
-    const galleryDialog = document.querySelector('.gallery-dialog');
-    const dialogImage = galleryDialog.querySelector('img');
-    const dialogCaption = galleryDialog.querySelector('.dialog-bar p');
-    document.querySelectorAll('[data-gallery-image]').forEach(link => {
-      link.addEventListener('click', event => {
-        if (typeof galleryDialog.showModal !== 'function') return;
-        event.preventDefault();
-        dialogImage.src = link.href;
-        dialogImage.alt = link.querySelector('img').alt;
-        dialogCaption.textContent = link.dataset.caption;
-        galleryDialog.showModal();
-      });
-    });
-    galleryDialog.querySelector('.dialog-close').addEventListener('click', () => galleryDialog.close());
-    galleryDialog.addEventListener('click', event => {
-      if (event.target === galleryDialog) galleryDialog.close();
-    });
-
     const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
     const panels = tabs.map(tab => document.getElementById(tab.getAttribute('aria-controls')));
     function selectTab(selectedIndex, moveFocus) {
